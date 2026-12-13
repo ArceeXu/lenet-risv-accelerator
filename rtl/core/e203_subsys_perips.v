@@ -1373,6 +1373,8 @@ module e203_subsys_perips(
   wire                     uart0_icb_rsp_ready;
   wire [32-1:0]            uart0_icb_rsp_rdata;
 
+  wire [3:0]               qspi0_icb_cmd_wmask;
+  wire                     qspi0_icb_rsp_err;
   wire                     qspi0_icb_cmd_valid;
   wire                     qspi0_icb_cmd_ready;
   wire [32-1:0]            qspi0_icb_cmd_addr; 
@@ -1710,7 +1712,7 @@ module e203_subsys_perips(
     .o5_icb_cmd_addr   (qspi0_icb_cmd_addr ),
     .o5_icb_cmd_read   (qspi0_icb_cmd_read ),
     .o5_icb_cmd_wdata  (qspi0_icb_cmd_wdata),
-    .o5_icb_cmd_wmask  (),
+    .o5_icb_cmd_wmask  (qspi0_icb_cmd_wmask),
     .o5_icb_cmd_lock   (),
     .o5_icb_cmd_excl   (),
     .o5_icb_cmd_size   (),
@@ -1719,7 +1721,7 @@ module e203_subsys_perips(
     
     .o5_icb_rsp_valid  (qspi0_icb_rsp_valid),
     .o5_icb_rsp_ready  (qspi0_icb_rsp_ready),
-    .o5_icb_rsp_err    (1'b0  ),
+    .o5_icb_rsp_err    (qspi0_icb_rsp_err),
     .o5_icb_rsp_excl_ok(1'b0  ),
     .o5_icb_rsp_rdata  (qspi0_icb_rsp_rdata),
 
@@ -2558,6 +2560,26 @@ sirv_uart_top u_sirv_uart0_top (
 
 
   //  * QSPI0     
+// 第 5 路复用原有信号名，当前工程未连接闪存控制器。
+  lenet_icb_reg u_lenet_icb_reg (
+    .clk       (clk),
+    .rst_n     (rst_n),
+    .cmd_valid (qspi0_icb_cmd_valid),
+    .cmd_ready (qspi0_icb_cmd_ready),
+    .cmd_addr  (qspi0_icb_cmd_addr[11:0]),
+    .cmd_read  (qspi0_icb_cmd_read),
+    .cmd_wdata (qspi0_icb_cmd_wdata),
+    .cmd_wmask (qspi0_icb_cmd_wmask),
+    .rsp_valid (qspi0_icb_rsp_valid),
+    .rsp_ready (qspi0_icb_rsp_ready),
+    .rsp_rdata (qspi0_icb_rsp_rdata),
+    .rsp_err   (qspi0_icb_rsp_err)
+  );
+  assign qspi0_irq = 1'b0;
+  assign qspi0_ro_icb_cmd_ready = 1'b0;
+  assign qspi0_ro_icb_rsp_valid = 1'b0;
+  assign qspi0_ro_icb_rsp_rdata = 32'b0;
+
 /*
 sirv_flash_qspi_top u_sirv_qspi0_top(
     .clk           (clk  ),

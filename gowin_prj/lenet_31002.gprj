@@ -148,11 +148,12 @@
         <File path="../rtl/core/sirv_uartrx.v" type="file.verilog" enable="1"/>
         <File path="../rtl/core/sirv_uarttx.v" type="file.verilog" enable="1"/>
         <File path="../rtl/core/sirv_wdog.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/lenet_icb_reg.v" type="file.verilog" enable="1"/>
         <!-- Internal LeNet operators -->
-        <File path="../rtl/ip/lenet_activation.v" type="file.verilog" enable="1"/>
-        <File path="../rtl/ip/lenet_pool.v" type="file.verilog" enable="1"/>
-        <File path="../rtl/ip/lenet_fc.v" type="file.verilog" enable="1"/>
-        <File path="../rtl/ip/lenet_ops.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/activation.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/pool.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/fc.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/ops.v" type="file.verilog" enable="1"/>
         <!-- Board top and constraints -->
         <File path="../rtl/board/lenet_31002.v" type="file.verilog" enable="1"/>
         <File path="../rtl/ip/weight_rom.v" type="file.verilog" enable="1"/>

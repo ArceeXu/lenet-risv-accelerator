@@ -7,27 +7,28 @@
 # binary, for any purpose, commercial or non-commercial, and by any
 # means.
 
-from sys import argv
-import sys
-import os
+import argparse
+from pathlib import Path
 
-if 'linux' in sys.platform:             #linux environment
-    binfile = os.getcwd() + "/" + argv[1]
-else:                                   #windows environment
-    binfile = os.getcwd() + "\\" + argv[1]
+ITCM_BYTES = 16 * 1024
 
-print("input file = %s" %binfile)
 
-with open(binfile, "rb") as f:
-    bindata = f.read()
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("binary", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("ram.hex"))
+    args = parser.parse_args()
+    data = args.binary.read_bytes()
+    if not 0 < len(data) <= ITCM_BYTES:
+        parser.error(f"程序大小 {len(data)} 字节，允许范围 1 到 {ITCM_BYTES}")
 
-#assert len(bindata) % 4 == 0
+    # 先补齐最后一个字和未使用的存储空间，再按小端字节序生成 64 位字。
+    image = data.ljust(ITCM_BYTES, b"\0")
+    with args.output.open("w", encoding="ascii", newline="\n") as output:
+        for offset in range(0, ITCM_BYTES, 8):
+            word = int.from_bytes(image[offset:offset + 8], "little")
+            output.write(f"{word:016x}\n")
 
-fout = open("ram.hex", "w")
 
-for i in range(len(bindata) // 8):
-    if i < len(bindata) // 8:
-        w = bindata[8*i : 8*i+8]
-        print("%02x%02x%02x%02x%02x%02x%02x%02x" % (w[7], w[6], w[5], w[4],w[3], w[2], w[1], w[0]), file = fout)
-    else:
-        print("0")
+if __name__ == "__main__":
+    main()

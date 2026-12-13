@@ -1,0 +1,47 @@
+[timestart] 0
+[size] 1360 820
+[signals_width] 310
+@28
+sys_tb_top.clk
+sys_tb_top.soc_reset_n
+sys_tb_top.uart_tx
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.cmd_valid
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.cmd_ready
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.cmd_read
+@22
+sys_tb_top.cmd_addr[31:0]
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.cmd_wdata[31:0]
+@28
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rsp_valid
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rsp_ready
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rsp_err
+@22
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rsp_rdata[31:0]
+@24
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.op[2:0]
+@28
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.bank
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.start
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.busy
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.done
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.done_latched
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.error_latched
+@24
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.cycle_count[31:0]
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.data_addr[11:0]
+@28
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.host_write
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.host_read
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.read_pending
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rd_en
+@24
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rd_addr[11:0]
+@22
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.rd_data[7:0]
+@28
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.ram_wr_en
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.ram_wr_bank
+@24
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.ram_wr_addr[11:0]
+@22
+sys_tb_top.uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_lenet_icb_reg.ram_wr_data[7:0]

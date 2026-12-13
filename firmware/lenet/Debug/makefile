@@ -19,12 +19,9 @@ ARCH := rv32ima_zicsr
 -include subdir.mk
 -include objects.mk
 
-UNAME := $(shell uname)
-ifeq ($(UNAME), Linux)
-HEXTOOL = ./makehex64
-else
-HEXTOOL = .\\makehex64.exe
-endif
+PYTHON ?= python3
+HEX_SCRIPT := ../../../tools/makehex64/makehex64.py
+.DELETE_ON_ERROR:
 
 ifneq ($(MAKECMDGOALS),clean)
 ifneq ($(strip $(ASM_DEPS)),)
@@ -51,36 +48,44 @@ lenet.siz \
 # All Target
 all: lenet.elf secondary-outputs
 
+# 仅将两段测试输入放进固件。参考输出由仿真端独立读取。
+SAMPLE_DIR := ../../../data/test_vectors/int8/sample_0000
+INPUT_SCRIPT := ../../../tools/lenet_inputs.py
+src/main.o: lenet_inputs.h
+
+lenet_inputs.h: $(INPUT_SCRIPT) $(SAMPLE_DIR)/relu4.mem $(SAMPLE_DIR)/relu2.mem
+	$(PYTHON) $(INPUT_SCRIPT) $(SAMPLE_DIR) $@
+
 # Tool invocations
-lenet.elf: $(OBJS) $(USER_OBJS)
+lenet.elf: ../src/bsp/hbird-e200/env/link_itcm.lds $(OBJS) $(USER_OBJS)
 	@echo 'Building target: $@'
 	@echo 'Invoking: GNU RISC-V Cross C Linker'
-	-$(PREFIX)$(CC) -march=$(ARCH) -mabi=ilp32 -mcmodel=medlow -msmall-data-limit=8 -mdiv -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common  -g3 -T "../src/bsp/hbird-e200/env/link_itcm.lds" -nostartfiles -Xlinker --gc-sections -Wl,-Map,"lenet.map" --specs=nano.specs -o "lenet.elf" $(OBJS) $(USER_OBJS) $(LIBS)
+	$(PREFIX)$(CC) -march=$(ARCH) -mabi=ilp32 -mcmodel=medlow -msmall-data-limit=8 -mdiv -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common  -g3 -T "../src/bsp/hbird-e200/env/link_itcm.lds" -nostartfiles -Xlinker --gc-sections -Wl,-Map,"lenet.map" --specs=nano.specs -o "lenet.elf" $(OBJS) $(USER_OBJS) $(LIBS)
 	@echo 'Finished building target: $@'
 	@echo ' '
 
 lenet.bin: lenet.elf
 	@echo 'Invoking: GNU RISC-V Cross Create Flash Image'
-	-$(PREFIX)objcopy -O binary "lenet.elf"  "lenet.bin"
+	$(PREFIX)objcopy -O binary "lenet.elf"  "lenet.bin"
 	@echo 'Finished building: $@'
 	@echo ' '
-	@echo 'Converting bin file to verilog HEX'
 
-	$(HEXTOOL) lenet.bin
+ram.hex: lenet.bin $(HEX_SCRIPT)
+	$(PYTHON) $(HEX_SCRIPT) lenet.bin --output $@
 	@echo 'RAM.HEX generated.'
 
 lenet.siz: lenet.elf
 	@echo 'Invoking: GNU RISC-V Cross Print Size'
-	-$(PREFIX)size --format=berkeley "lenet.elf"
+	$(PREFIX)size --format=berkeley "lenet.elf"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) $(OBJS) $(SECONDARY_FLASH) $(SECONDARY_SIZE) $(ASM_DEPS) $(S_UPPER_DEPS) $(C_DEPS) lenet.elf
+	-$(RM) lenet_inputs.h $(OBJS) $(SECONDARY_FLASH) $(SECONDARY_SIZE) $(ASM_DEPS) $(S_UPPER_DEPS) $(C_DEPS) lenet.elf
 	-@echo ' '
 
-secondary-outputs: $(SECONDARY_FLASH) $(SECONDARY_SIZE)
+secondary-outputs: ram.hex $(SECONDARY_FLASH) $(SECONDARY_SIZE)
 
 .PHONY: all clean dependents
 

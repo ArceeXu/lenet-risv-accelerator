@@ -252,8 +252,12 @@ module e203_subsys_mems(
     .o2_icb_rsp_rdata  (otp_ro_icb_rsp_rdata),
 
 
-  //  * QSPI0-RO  
+  // 未接闪存时，由总线默认从设备对原闪存地址返回错误。
+`ifdef FAKE_FLASH_MODEL
     .o3_icb_enable     (1'b1),
+`else
+    .o3_icb_enable     (1'b0),
+`endif
 
     .o3_icb_cmd_valid  (qspi0_ro_icb_cmd_valid),
     .o3_icb_cmd_ready  (qspi0_ro_icb_cmd_ready),
