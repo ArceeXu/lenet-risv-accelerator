@@ -2,18 +2,45 @@
 
 本项目使用 MNIST 训练 LeNet，将浮点模型转换为 INT8 整数模型，再用 C 复现推理，为后续 E203 SoC 与 Verilog 加速器提供参考。
 
-目前已完成 Python 训练、量化和 PC 上的 C 整数推理。硬件设计、ICB 总线集成和上板性能验证仍待完成。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
+目前已完成 Python 模型训练、INT8 量化和 PC 端 C 整数推理验证，已编写池化、全连接、激活、算子控制、权重 ROM 与特征图 RAM 的 RTL，并建立 Tang Mega 138K 31002 的 E203 高云工程。RTL 仍需仿真验证，卷积硬件、ICB 集成及完整系统上板验证仍待完成。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
 
 ## 1. 当前结果
 
-| 验证项目 | 已有结果 | 证据 |
-| --- | --- | --- |
-| Python FP32，10000 张 | 准确率 98.91% | `results/accuracy/evaluation_metrics.json` |
-| Python INT8，10000 张 | 准确率 98.86% | `results/quantization/quantization_metrics.json` |
-| C 完整网络，10 张 | 每张 8 个 INT8 检查点全部一致 | `results/c_validation/lenet_int8_10samples.log` |
-| C 完整网络，10000 张 | 准确率 98.86%，与 Python INT8 预测一致率 100% | `results/c_validation/full_test_metrics.json` |
+| 验证项目              | 已有结果                                      | 证据                                               |
+| --------------------- | --------------------------------------------- | -------------------------------------------------- |
+| Python FP32，10000 张 | 准确率 98.91%                                 | `results/accuracy/evaluation_metrics.json`       |
+| Python INT8，10000 张 | 准确率 98.86%                                 | `results/quantization/quantization_metrics.json` |
+| C 完整网络，10 张     | 每张 8 个 INT8 检查点全部一致                 | `results/c_validation/lenet_int8_10samples.log`  |
+| C 完整网络，10000 张  | 准确率 98.86%，与 Python INT8 预测一致率 100% | `results/c_validation/full_test_metrics.json`    |
 
 ## 2. 主流程
+
+目前已编写池化、全连接、激活、算子控制、权重 ROM 和特征图 RAM，并建立 31002 板级工程。RTL 仿真和软硬件联合验证尚待完成，以下系统架构图展示完整系统的设计目标。
+
+### E203 与 LeNet 硬件加速器系统架构
+
+E203 通过 ICB 写入图像并启动加速器。网络控制器依次调度两组卷积、ReLU 和池化，再执行三层全连接。FC1 和 FC2 使用 ReLU，FC3 保留有符号分数。E203 读回 10 个分数，取最高分对应的数字，通过 UART0 返回上位机。
+
+```mermaid
+flowchart TD
+    A[PC端] --> |发送手写数字图片| B[UART 串口]
+    subgraph FPGA["Tang Mega 138K FPGA"]
+        B --> C[E203 RISC-V 处理器]
+        C --> D[ICB 总线]
+        D --> E[LeNet 硬件加速器]
+        E --> F[卷积]
+        F --> G[激活函数]
+        G --> H[池化]
+        H --> I[全连接]
+        I --> J[分类结果]
+        J --> D
+        D --> C
+    end
+    C --> B
+    B --> |显示识别数字| A
+```
+
+### 从模型训练到硬件部署
 
 ```text
 MNIST 图片和标签
@@ -25,7 +52,8 @@ MNIST 图片和标签
   → C 完整网络：卷积 → 池化 → 卷积 → 池化 → 三层全连接
       ├─ test_lenet：逐层检查整数结果
       └─ evaluate_lenet：检查完整测试集准确率和预测一致率
-  → 后续：RTL → ICB/E203 → FPGA 上板
+  → RTL 模块：激活、池化、全连接、算子控制、权重 ROM 与特征图 RAM
+  → E203 板级工程 → ICB 集成 → FPGA 上板
 ```
 
 训练决定模型参数；量化决定整数表示与计算规则；C 使用已导出的整数参数，不重新训练、不重新选择量化尺度。标签和 Python 预测只用于评价，不参与 C 分类计算。
@@ -37,55 +65,80 @@ python/        模型、训练、量化、参考计算与数据导出
 software/      C 计算模块和两个验证入口
 data/          原始数据、模型权重、参考向量、全测试集输入
 results/       训练与评估结果、必要验证记录
-rtl/、tb/      预留：Verilog 和仿真
-soc/、fpga/    预留：SoC 集成与开发板工程
-docs/          预留：设计、排错和 AI 使用记录
+rtl/core/      E203 处理器与 SoC 源码
+rtl/ip/        LeNet 硬件算子与控制模块
+rtl/board/     Tang Mega 138K 31002 板级顶层
+sim/           系统与算子仿真文件
+firmware/      E203 板端程序和 BSP
+gowin_prj/     高云工程、31002 引脚及时钟约束
+tools/         辅助工具
 README.md      使用说明
 ```
 
+### 硬件与板级文件
+
+| 文件或目录                     | 作用与状态                                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `rtl/ip/activation.v`        | 再量化、饱和与可选 ReLU，已编写，待仿真                                                                   |
+| `rtl/ip/pool.v`              | 2×2 最大池化，已编写，待仿真                                                                             |
+| `rtl/ip/fc.v`                | 全连接计算，已编写，待仿真                                                                                |
+| `rtl/ip/ops.v`               | 池化与全连接算子选择和控制，已编写，待仿真                                                                |
+| `rtl/ip/weight_rom.v`        | 读取 Conv1、Conv2、FC1、FC2、FC3 的 INT8 权重、INT32 偏置及再量化参数，按层和地址同步读取，已编写，待仿真 |
+| `rtl/ip/feature_ram.v`       | 两块各 3456 字节的 INT8 特征图缓冲区，已编写，待仿真                                                      |
+| `rtl/board/`                 | 31002 开发板顶层，连接 E203、时钟、复位和 UART                                                            |
+| `rtl/core/`                  | E203 核心、SoC 和外设源码                                                                                 |
+| `sim/`                       | 算子与系统仿真文件                                                                                        |
+| `firmware/lenet/`            | E203 固件工程与 BSP                                                                                       |
+| `gowin_prj/lenet_31002.gprj` | 目标 GW5AST-LV138PG484AC1/I0，Device B                                                                    |
+| `gowin_prj/lenet_31002.cst`  | 31002 板级引脚约束                                                                                        |
+| `gowin_prj/lenet_31002.sdc`  | 50 MHz 时钟约束                                                                                           |
+| `tang_mega_138K_pins.cst`    | 开发板全引脚参考文件                                                                                      |
+
+硬件算子已经加入高云工程，但尚未连接 E203 ICB；单独存在于工程中的源文件不代表已经参与整机计算。完整板端程序和软硬件性能数据还需后续验证。
+
 ### Python
 
-| 文件 | 作用 |
-| --- | --- |
-| `model.py` | 定义网络结构，其他 Python 脚本复用 |
-| `download_mnist.py` | 下载 MNIST，仓库里把MNIST上传了，不用重新运行下载 |
-| `train.py` | 训练 FP32 模型，保存 checkpoint 与训练记录 |
-| `evaluate.py` | FP32 准确率、混淆矩阵和参考样本导出 |
-| `quantize.py` | 用训练样本校准，生成 INT8 参数，运行整数参考推理 |
-| `export_c_eval.py` | 使用标准库整理完整测试集和已有 Python INT8 预测，不重新推理 |
-| `export_weights.py` | 可选：导出 FP32 参数，供浮点原理验证使用 |
+| 文件                  | 作用                                                        |
+| --------------------- | ----------------------------------------------------------- |
+| `model.py`          | 定义网络结构，其他 Python 脚本复用                          |
+| `download_mnist.py` | 下载 MNIST，仓库里把MNIST上传了，不用重新运行下载           |
+| `train.py`          | 训练 FP32 模型，保存 checkpoint 与训练记录                  |
+| `evaluate.py`       | FP32 准确率、混淆矩阵和参考样本导出                         |
+| `quantize.py`       | 用训练样本校准，生成 INT8 参数，运行整数参考推理            |
+| `export_c_eval.py`  | 使用标准库整理完整测试集和已有 Python INT8 预测，不重新推理 |
+| `export_weights.py` | 可选：导出 FP32 参数，供浮点原理验证使用                    |
 | `conv_reference.py` | 可选：NumPy 浮点计算与 PyTorch 逐层比较，保留作原理验证依据 |
 
 FP32 参考路线与当前 INT8 C 路线不同，因此保留浮点原理验证工具；日常 C 测试不需要运行它们。
 
 ### C
 
-| 文件 | 作用 |
-| --- | --- |
-| `conv_int8.c/.h` | 卷积与共用重新量化函数 |
-| `pool_int8.c` | 独立的 2×2 最大池化 |
-| `fc_int8.c` | 独立的全连接、偏置、重新量化和可选 ReLU |
-| `lenet_int8.c/.h` | 完整网络调度、接口和两块工作缓冲区 |
-| `test_lenet.c` | 读取少量向量，比较完整网络的各层 INT8 输出 |
+| 文件                 | 作用                                            |
+| -------------------- | ----------------------------------------------- |
+| `conv_int8.c/.h`   | 卷积与共用重新量化函数                          |
+| `pool_int8.c`      | 独立的 2×2 最大池化                            |
+| `fc_int8.c`        | 独立的全连接、偏置、重新量化和可选 ReLU         |
+| `lenet_int8.c/.h`  | 完整网络调度、接口和两块工作缓冲区              |
+| `test_lenet.c`     | 读取少量向量，比较完整网络的各层 INT8 输出      |
 | `evaluate_lenet.c` | 对 10000 张图片推理，比较真实标签和 Python 预测 |
 
 两个验证入口分别有 main，必须分别编译。核心计算不依赖文件系统，读取文件和保存报告由验证入口处理。
 
 ### 数据与结果
 
-| 路径 | 用途 |
-| --- | --- |
-| `data/raw/MNIST/raw/` | MNIST 原始 IDX 数据或 gzip 文件 |
-| `data/checkpoints/lenet_fp32.pth` | 已训练模型 |
-| `data/weights/int8/` | C 使用的参数；`.h` 编译入程序，`.mem` 可用于硬件仿真，`.npy` 用于 Python |
-| `data/weights/fp32/` | 浮点参考参数，不是 INT8 C 网络的输入 |
-| `data/test_vectors/int8/` | 默认 10 张图片的输入和逐层预期结果，包括累加参考值 |
-| `data/test_vectors/` 中其他数据 | 浮点参考样本和历史中间结果 |
-| `data/c_eval/` | 10000 张原始图片、标签和 Python INT8 预测 |
-| `results/accuracy/` | FP32 评估、训练曲线与日志 |
-| `results/quantization/` | Python INT8 评估；预测 CSV 是全测试集导出的必要输入，不可随意删除 |
-| `results/conv_reference/` | 浮点原理验证证据 |
-| `results/c_validation/` | 10 张逐层日志、全测试集指标 JSON 和逐样本 CSV |
+| 路径                                | 用途                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| `data/raw/MNIST/raw/`             | MNIST 原始 IDX 数据或 gzip 文件                                                |
+| `data/checkpoints/lenet_fp32.pth` | 已训练模型                                                                     |
+| `data/weights/int8/`              | C 使用的参数；`.h` 编译入程序，`.mem` 可用于硬件仿真，`.npy` 用于 Python |
+| `data/weights/fp32/`              | 浮点参考参数，不是 INT8 C 网络的输入                                           |
+| `data/test_vectors/int8/`         | 默认 10 张图片的输入和逐层预期结果，包括累加参考值                             |
+| `data/test_vectors/` 中其他数据   | 浮点参考样本和历史中间结果                                                     |
+| `data/c_eval/`                    | 10000 张原始图片、标签和 Python INT8 预测                                      |
+| `results/accuracy/`               | FP32 评估、训练曲线与日志                                                      |
+| `results/quantization/`           | Python INT8 评估；预测 CSV 是全测试集导出的必要输入，不可随意删除              |
+| `results/conv_reference/`         | 浮点原理验证证据                                                               |
+| `results/c_validation/`           | 10 张逐层日志、全测试集指标 JSON 和逐样本 CSV                                  |
 
 ## 4. 在 Ubuntu 验证 C（自用，我将本地文件夹与 Ubuntu 共享了，方便使用 GPT）
 
@@ -160,12 +213,12 @@ python python/export_c_eval.py
 
 可选浮点原理验证：先运行 `python python/export_weights.py`，再运行 `python python/conv_reference.py`。
 
-| 修改内容 | 要重做的步骤 |
-| --- | --- |
-| 只修改 C | 重新编译并运行两种 C 验证 |
+| 修改内容           | 要重做的步骤                                                |
+| ------------------ | ----------------------------------------------------------- |
+| 只修改 C           | 重新编译并运行两种 C 验证                                   |
 | 修改量化规则或参数 | 完整 Python 量化评估 → 导出 C 评估数据 → 重新编译和验证 C |
-| 重新训练 | 更新 FP32 评估、量化、C 数据与 C 可执行程序 |
-| 改变网络结构 | 同步修改 C 尺寸、缓冲区和调度，再完成整条验证流程 |
+| 重新训练           | 更新 FP32 评估、量化、C 数据与 C 可执行程序                 |
+| 改变网络结构       | 同步修改 C 尺寸、缓冲区和调度，再完成整条验证流程           |
 
 ## 6. 必须保持一致的计算规则
 
@@ -212,5 +265,4 @@ python python/export_c_eval.py
 
 ## 8. 后续工作
 
-后续需要确定开发板资源，设计并验证 RTL、接入 E203 ICB 总线、完成串口收发和上板计时。题目要求主要设计与分析由小组完成，并保留实验、排错、版本和 AI 使用记录；不要把必要实验依据当临时日志清理。性能对比应使用 RISC-V 上的软件和同一硬件计时基准，不能使用 Ubuntu 耗时代替。
-
+后续需要仿真验证已编写的 RTL 和存储模块，完成卷积模块、网络调度与 ICB 集成，再完成串口收发、联合仿真和上板计时。卷积和 ICB 部分由小组其他成员负责。保留实验、排错、版本和 AI 使用记录。性能对比使用 RISC-V 上的软件与硬件方案，并采用同一硬件计时基准。

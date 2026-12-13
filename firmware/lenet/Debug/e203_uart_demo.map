@@ -1,0 +1,2086 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+                              ./src/bsp/hbird-e200/stubs/printf.o (__muldf3)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+                              ./src/bsp/hbird-e200/stubs/printf.o (__fixunsdfsi)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldi3.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o) (__mulsi3)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o) (__clzsi2)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o) (__clz_tab)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+                              ./src/bsp/hbird-e200/env/start.o (atexit)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+                              ./src/bsp/hbird-e200/env/start.o (exit)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o) (__stdio_exit_handler)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (_fwalk_sglue)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+                              ./src/bsp/hbird-e200/env/init.o (printf)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (__sread)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+                              ./src/bsp/hbird-e200/stubs/printf.o (strnlen)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o) (_close_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o) (errno)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o) (_impure_ptr)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o) (_lseek_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o) (_read_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o) (_write_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+                              ./src/bsp/hbird-e200/env/start.o (__libc_init_array)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+                              ./src/bsp/hbird-e200/env/start.o (__libc_fini_array)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (__retarget_lock_init_recursive)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+                              ./src/bsp/hbird-e200/stubs/fstat.o (isatty)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+                              ./src/bsp/hbird-e200/stubs/malloc.o (sbrk)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+                              ./src/bsp/hbird-e200/stubs/_exit.o (write)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memmove.o)
+                              ./src/bsp/hbird-e200/stubs/printf.o (memmove)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memset.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (memset)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o) (__register_exitproc)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o) (__call_exitprocs)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o) (_free_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (_malloc_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o) (__malloc_lock)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o) (_vfprintf_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o) (_printf_i)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o) (_fflush_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o) (__sfvwrite_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o) (__swbuf_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o) (__swsetup_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o) (memchr)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o) (_sbrk_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memcpy-asm.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o) (memcpy)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o) (_realloc_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o) (__smakebuf_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o) (_fstat_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o) (_isatty_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o) (_malloc_usable_size_r)
+/opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(div.o)
+                              /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o) (__divsi3)
+
+Discarded input sections
+
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/_exit.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/close.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/close.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/close.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/close.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/fstat.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/fstat.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/fstat.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x23c ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/fstat.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/isatty.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/isatty.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/isatty.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/lseek.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/lseek.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/lseek.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x23c ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/lseek.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/malloc.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/malloc.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/malloc.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/malloc.o
+ .text.__wrap_malloc
+                0x00000000       0x2c ./src/bsp/hbird-e200/stubs/malloc.o
+ .text.__wrap_free
+                0x00000000        0x4 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_info    0x00000000      0x112 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_abbrev  0x00000000       0xcf ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_loclists
+                0x00000000       0x2e ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_aranges
+                0x00000000       0x28 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_rnglists
+                0x00000000       0x19 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000       0x50 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_line    0x00000000       0xcc ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_str     0x00000000     0x44bc ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_line_str
+                0x00000000      0x211 ./src/bsp/hbird-e200/stubs/malloc.o
+ .comment       0x00000000       0x34 ./src/bsp/hbird-e200/stubs/malloc.o
+ .debug_frame   0x00000000       0x3c ./src/bsp/hbird-e200/stubs/malloc.o
+ .riscv.attributes
+                0x00000000       0x4b ./src/bsp/hbird-e200/stubs/malloc.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/printf.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/printf.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/printf.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/printf.o
+ .text.sprintf_putch
+                0x00000000       0x18 ./src/bsp/hbird-e200/stubs/printf.o
+ .text.putchar  0x00000000       0x40 ./src/bsp/hbird-e200/stubs/printf.o
+ .rodata.vprintfmt.str1.4
+                0x00000000        0x7 ./src/bsp/hbird-e200/stubs/printf.o
+ .text.vprintfmt
+                0x00000000      0x538 ./src/bsp/hbird-e200/stubs/printf.o
+ .rodata.vprintfmt
+                0x00000000      0x158 ./src/bsp/hbird-e200/stubs/printf.o
+ .text.__wrap_printf
+                0x00000000       0x58 ./src/bsp/hbird-e200/stubs/printf.o
+ .text.__wrap_sprintf
+                0x00000000       0x70 ./src/bsp/hbird-e200/stubs/printf.o
+ .srodata.cst8  0x00000000        0x8 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_info    0x00000000      0x8ae ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_abbrev  0x00000000      0x316 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_loclists
+                0x00000000      0x5c9 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_aranges
+                0x00000000       0x40 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_rnglists
+                0x00000000       0x8a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x20d ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x170 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0xc1 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_line    0x00000000      0xd0a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_str     0x00000000     0x878a ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_line_str
+                0x00000000      0x347 ./src/bsp/hbird-e200/stubs/printf.o
+ .comment       0x00000000       0x34 ./src/bsp/hbird-e200/stubs/printf.o
+ .debug_frame   0x00000000       0xf8 ./src/bsp/hbird-e200/stubs/printf.o
+ .riscv.attributes
+                0x00000000       0x4b ./src/bsp/hbird-e200/stubs/printf.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/read.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/read.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/read.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x23c ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x1a2 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x2e ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x70 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x5e ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0xa0 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000      0x130 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00000000       0x4c ./src/bsp/hbird-e200/stubs/read.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/sbrk.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x23c ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x1a2 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x2e ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x70 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x5e ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0xa0 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x130 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000      0x20b ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x00000000       0x4c ./src/bsp/hbird-e200/stubs/write.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/stubs/write_hex.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0xcf ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x1a2 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x2e ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x70 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x5e ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0xa0 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x130 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000      0x20b ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x00000000       0x4c ./src/bsp/hbird-e200/stubs/write_hex.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/env/entry.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/env/entry.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/env/entry.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/env/init.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/env/init.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/env/init.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/env/init.o
+ .text.get_timer_value
+                0x00000000       0x10 ./src/bsp/hbird-e200/env/init.o
+ .text.get_timer_freq
+                0x00000000        0x8 ./src/bsp/hbird-e200/env/init.o
+ .text.get_instret_value
+                0x00000000       0x14 ./src/bsp/hbird-e200/env/init.o
+ .text.get_cycle_value
+                0x00000000       0x14 ./src/bsp/hbird-e200/env/init.o
+ .text.get_cpu_freq
+                0x00000000       0x28 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x170 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x52 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0xc1 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x3d ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x51a ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x1a2 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x2e ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x70 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x5e ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0xa0 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x130 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000      0x20b ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00000000       0x4c ./src/bsp/hbird-e200/env/init.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/env/start.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/env/start.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/env/start.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.volatile_memzero
+                0x00000000       0x18 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_init
+                0x00000000       0x7c ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_set_threshold
+                0x00000000       0x20 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_enable_interrupt
+                0x00000000       0x40 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_disable_interrupt
+                0x00000000       0x40 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_set_priority
+                0x00000000       0x1c ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_claim_interrupt
+                0x00000000       0x24 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .text.PLIC_complete_interrupt
+                0x00000000       0x24 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_info    0x00000000      0x508 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_abbrev  0x00000000      0x18f ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_loclists
+                0x00000000      0x196 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_aranges
+                0x00000000       0x58 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_rnglists
+                0x00000000       0x55 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x1aa ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x1c ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x1a2 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x2e ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x70 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0xa0 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x130 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x1f0 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x103 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x6a ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x1df ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x1f ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x4c ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000     0x15c4 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x6e ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x19 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x3b ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x16 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x4a ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x34 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x58 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000      0x1de ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x10 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_macro   0x00000000       0x3c ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_line    0x00000000      0x62d ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_str     0x00000000     0xcced ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_line_str
+                0x00000000      0x395 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .comment       0x00000000       0x34 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .debug_frame   0x00000000       0x90 ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .riscv.attributes
+                0x00000000       0x4f ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .text          0x00000000        0x0 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .data          0x00000000        0x0 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .bss           0x00000000        0x0 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_info    0x00000000       0x70 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_abbrev  0x00000000       0x28 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_aranges
+                0x00000000       0x18 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000       0x50 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000      0x7ba ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000       0x22 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000       0x8e ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000       0x51 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000      0x190 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_macro   0x00000000      0x370 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_line    0x00000000       0x63 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_str     0x00000000     0x449d ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .debug_line_str
+                0x00000000      0x23d ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .comment       0x00000000       0x34 ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .riscv.attributes
+                0x00000000       0x4b ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .group         0x00000000        0xc ./src/main.o
+ .text          0x00000000        0x0 ./src/main.o
+ .data          0x00000000        0x0 ./src/main.o
+ .bss           0x00000000        0x0 ./src/main.o
+ .debug_macro   0x00000000      0x7ba ./src/main.o
+ .debug_macro   0x00000000       0x22 ./src/main.o
+ .debug_macro   0x00000000       0x8e ./src/main.o
+ .debug_macro   0x00000000       0x51 ./src/main.o
+ .debug_macro   0x00000000      0x190 ./src/main.o
+ .debug_macro   0x00000000      0x370 ./src/main.o
+ .debug_macro   0x00000000      0x103 ./src/main.o
+ .debug_macro   0x00000000       0x6a ./src/main.o
+ .debug_macro   0x00000000      0x1df ./src/main.o
+ .debug_macro   0x00000000       0x1c ./src/main.o
+ .debug_macro   0x00000000       0x22 ./src/main.o
+ .debug_macro   0x00000000      0x1a2 ./src/main.o
+ .debug_macro   0x00000000       0x2e ./src/main.o
+ .debug_macro   0x00000000       0x70 ./src/main.o
+ .debug_macro   0x00000000       0x5e ./src/main.o
+ .debug_macro   0x00000000       0xa0 ./src/main.o
+ .debug_macro   0x00000000      0x130 ./src/main.o
+ .debug_macro   0x00000000       0x58 ./src/main.o
+ .debug_macro   0x00000000      0x20b ./src/main.o
+ .debug_macro   0x00000000       0x4c ./src/main.o
+ .debug_macro   0x00000000     0x15c4 ./src/main.o
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .text.__muldf3
+                0x00000000      0x7e0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldf3.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .text.__fixunsdfsi
+                0x00000000       0x74 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(fixunsdfsi.o)
+ .text          0x00000000       0x24 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldi3.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldi3.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldi3.o)
+ .riscv.attributes
+                0x00000000       0x32 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(muldi3.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .text.__clzsi2
+                0x00000000       0x88 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clzsi2.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .rodata.__clz_tab
+                0x00000000      0x100 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(_clz.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__fp_lock
+                0x00000000       0x44 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__fp_unlock
+                0x00000000       0x44 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__sfp    0x00000000      0x140 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__fp_lock_all
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__fp_unlock_all
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .text._printf_r
+                0x00000000       0x44 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .text.__seofread
+                0x00000000        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .text.strnlen  0x00000000       0x24 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-strnlen.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .text._reclaim_reent
+                0x00000000      0x1ac /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_init
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close_recursive
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire
+                0x00000000        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire_recursive
+                0x00000000        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_release
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .sbss.__lock___arc4random_mutex
+                0x00000000        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .sbss.__lock___dd_hash_mutex
+                0x00000000        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .sbss.__lock___tz_mutex
+                0x00000000        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .sbss.__lock___env_recursive_mutex
+                0x00000000        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .sbss.__lock___at_quick_exit_mutex
+                0x00000000        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .text.sbrk     0x00000000       0x14 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syssbrk.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+ .text          0x00000000       0x3c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memmove.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memmove.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memmove.o)
+ .riscv.attributes
+                0x00000000       0x32 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memmove.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memset.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .sdata.__atexit_dummy
+                0x00000000        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .text.__sprint_r
+                0x00000000       0x40 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .text.vfprintf
+                0x00000000       0x1c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .text.fflush   0x00000000       0x38 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .text.__sfvwrite_r
+                0x00000000      0x470 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fvwrite.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .text.__swbuf  0x00000000       0x18 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+ .text          0x00000000       0x24 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memcpy-asm.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memcpy-asm.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memcpy-asm.o)
+ .riscv.attributes
+                0x00000000       0x32 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memcpy-asm.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .text._realloc_r
+                0x00000000       0xf0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reallocr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+ .text          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .text._malloc_usable_size_r
+                0x00000000       0x1c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .comment       0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .riscv.attributes
+                0x00000000       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-msizer.o)
+ .data          0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(div.o)
+ .bss           0x00000000        0x0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(div.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+itcm             0x80000000         0x00004000         axrl!w
+ram              0x90000000         0x00004000         axw!rl
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD ./src/bsp/hbird-e200/stubs/_exit.o
+LOAD ./src/bsp/hbird-e200/stubs/close.o
+LOAD ./src/bsp/hbird-e200/stubs/fstat.o
+LOAD ./src/bsp/hbird-e200/stubs/isatty.o
+LOAD ./src/bsp/hbird-e200/stubs/lseek.o
+LOAD ./src/bsp/hbird-e200/stubs/malloc.o
+LOAD ./src/bsp/hbird-e200/stubs/printf.o
+LOAD ./src/bsp/hbird-e200/stubs/read.o
+LOAD ./src/bsp/hbird-e200/stubs/sbrk.o
+LOAD ./src/bsp/hbird-e200/stubs/write.o
+LOAD ./src/bsp/hbird-e200/stubs/write_hex.o
+LOAD ./src/bsp/hbird-e200/env/entry.o
+LOAD ./src/bsp/hbird-e200/env/init.o
+LOAD ./src/bsp/hbird-e200/env/start.o
+LOAD ./src/bsp/hbird-e200/drivers/plic/plic_driver.o
+LOAD ./src/bsp/hbird-e200/drivers/hclkgen/hclkgen_driver.o
+LOAD ./src/main.o
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libc_nano.a
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a
+START GROUP
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libc_nano.a
+LOAD /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libgloss_nano.a
+END GROUP
+                0x00000800                        __stack_size = DEFINED (__stack_size)?__stack_size:0x800
+
+.init           0x80000000       0xc0
+ *(SORT_NONE(.init))
+ .init          0x80000000       0xc0 ./src/bsp/hbird-e200/env/start.o
+                0x80000000                _start
+
+.ilalign        0x800000c0        0x0
+                0x800000c0                        . = ALIGN (0x4)
+                0x800000c0                        PROVIDE (_itcm_lma = .)
+
+.ialign         0x800000c0        0x0
+                0x800000c0                        PROVIDE (_itcm = .)
+
+.text           0x800000c0     0x2364
+ *(.text.unlikely .text.unlikely.*)
+ *(.text.startup .text.startup.*)
+ .text.startup.main
+                0x800000c0       0x6c ./src/main.o
+                0x800000c0                main
+ *(.text .text.*)
+ .text._exit    0x8000012c       0x94 ./src/bsp/hbird-e200/stubs/_exit.o
+                0x8000012c                _exit
+ .text._close   0x800001c0        0x8 ./src/bsp/hbird-e200/stubs/close.o
+                0x800001c0                _close
+ .text._fstat   0x800001c8       0x3c ./src/bsp/hbird-e200/stubs/fstat.o
+                0x800001c8                _fstat
+ .text._isatty  0x80000204        0xc ./src/bsp/hbird-e200/stubs/isatty.o
+                0x80000204                _isatty
+ .text._lseek   0x80000210       0x20 ./src/bsp/hbird-e200/stubs/lseek.o
+                0x80000210                _lseek
+ .text._read    0x80000230        0x8 ./src/bsp/hbird-e200/stubs/read.o
+                0x80000230                _read
+ .text._sbrk    0x80000238       0x38 ./src/bsp/hbird-e200/stubs/sbrk.o
+                0x80000238                _sbrk
+ .text._write   0x80000270       0x88 ./src/bsp/hbird-e200/stubs/write.o
+                0x80000270                _write
+ .text.write_hex
+                0x800002f8       0xd4 ./src/bsp/hbird-e200/stubs/write_hex.o
+                0x800002f8                write_hex
+ .text.entry    0x800003cc       0xa0 ./src/bsp/hbird-e200/env/entry.o
+                0x800003cc                trap_entry
+ .text.measure_cpu_freq
+                0x8000046c       0x50 ./src/bsp/hbird-e200/env/init.o
+ .text.handle_m_ext_interrupt
+                0x800004bc        0x4 ./src/bsp/hbird-e200/env/init.o
+                0x800004bc                handle_m_ext_interrupt
+ .text.handle_m_time_interrupt
+                0x800004c0        0x4 ./src/bsp/hbird-e200/env/init.o
+                0x800004c0                handle_m_time_interrupt
+ .text.handle_trap
+                0x800004c4       0x88 ./src/bsp/hbird-e200/env/init.o
+                0x800004c4                handle_trap
+ .text._init    0x8000054c       0xb4 ./src/bsp/hbird-e200/env/init.o
+                0x8000054c                _init
+ .text._fini    0x80000600        0x4 ./src/bsp/hbird-e200/env/init.o
+                0x80000600                _fini
+ .text.atexit   0x80000604       0x14 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+                0x80000604                atexit
+ .text.exit     0x80000618       0x38 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+                0x80000618                exit
+ .text.std      0x80000650       0xbc /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.stdio_exit_handler
+                0x8000070c       0x1c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.cleanup_stdio
+                0x80000728       0x6c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.global_stdio_init.part.0
+                0x80000794       0x54 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .text.__sfp_lock_acquire
+                0x800007e8        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x800007e8                __sfp_lock_acquire
+ .text.__sfp_lock_release
+                0x800007f0        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x800007f0                __sfp_lock_release
+ .text.__sinit  0x800007f8       0x48 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x800007f8                __sinit
+ .text._fwalk_sglue
+                0x80000840       0xb0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+                0x80000840                _fwalk_sglue
+ .text.printf   0x800008f0       0x50 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+                0x800008f0                printf
+                0x800008f0                iprintf
+ .text.__sread  0x80000940       0x50 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+                0x80000940                __sread
+ .text.__swrite
+                0x80000990       0x84 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+                0x80000990                __swrite
+ .text.__sseek  0x80000a14       0x58 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+                0x80000a14                __sseek
+ .text.__sclose
+                0x80000a6c        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+                0x80000a6c                __sclose
+ .text._close_r
+                0x80000a74       0x40 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+                0x80000a74                _close_r
+ .text._lseek_r
+                0x80000ab4       0x48 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+                0x80000ab4                _lseek_r
+ .text._read_r  0x80000afc       0x48 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+                0x80000afc                _read_r
+ .text._write_r
+                0x80000b44       0x48 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+                0x80000b44                _write_r
+ .text.__libc_init_array
+                0x80000b8c       0x94 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+                0x80000b8c                __libc_init_array
+ .text.__libc_fini_array
+                0x80000c20       0x58 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+                0x80000c20                __libc_fini_array
+ .text.__retarget_lock_init_recursive
+                0x80000c78        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x80000c78                __retarget_lock_init_recursive
+ .text.__retarget_lock_acquire_recursive
+                0x80000c7c        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x80000c7c                __retarget_lock_acquire_recursive
+ .text.__retarget_lock_release_recursive
+                0x80000c80        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x80000c80                __retarget_lock_release_recursive
+ .text.isatty   0x80000c84        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+                0x80000c84                isatty
+ .text.write    0x80000c88       0x18 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+                0x80000c88                write
+ .text          0x80000ca0       0x1c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memset.o)
+                0x80000ca0                memset
+ .text.__register_exitproc
+                0x80000cbc       0xfc /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+                0x80000cbc                __register_exitproc
+ .text.__call_exitprocs
+                0x80000db8      0x148 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+                0x80000db8                __call_exitprocs
+ .text._free_r  0x80000f00       0xfc /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+                0x80000f00                _free_r
+ .text.sbrk_aligned
+                0x80000ffc       0x88 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .text._malloc_r
+                0x80001084      0x1c4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+                0x80001084                _malloc_r
+ .text.__malloc_lock
+                0x80001248        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+                0x80001248                __malloc_lock
+ .text.__malloc_unlock
+                0x80001250        0x8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+                0x80001250                __malloc_unlock
+ .text.__sfputc_r
+                0x80001258       0x3c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .text.__sfputs_r
+                0x80001294       0x74 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+                0x80001294                __sfputs_r
+ .text._vfprintf_r
+                0x80001308      0x3f8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+                0x80001308                _vfiprintf_r
+                0x80001308                _vfprintf_r
+ .text._printf_common
+                0x80001700      0x1b0 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                0x80001700                _printf_common
+ .text._printf_i
+                0x800018b0      0x3b8 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+                0x800018b0                _printf_i
+ .text.__sflush_r
+                0x80001c68      0x1dc /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+                0x80001c68                __sflush_r
+ .text._fflush_r
+                0x80001e44       0xa4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+                0x80001e44                _fflush_r
+ .text.__swbuf_r
+                0x80001ee8      0x100 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+                0x80001ee8                __swbuf_r
+ .text.__swsetup_r
+                0x80001fe8      0x124 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+                0x80001fe8                __swsetup_r
+ .text.memchr   0x8000210c       0x24 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+                0x8000210c                memchr
+ .text._sbrk_r  0x80002130       0x40 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+                0x80002130                _sbrk_r
+ .text.__swhatbuf_r
+                0x80002170       0x90 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+                0x80002170                __swhatbuf_r
+ .text.__smakebuf_r
+                0x80002200       0xec /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+                0x80002200                __smakebuf_r
+ .text._fstat_r
+                0x800022ec       0x44 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+                0x800022ec                _fstat_r
+ .text._isatty_r
+                0x80002330       0x40 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+                0x80002330                _isatty_r
+ .text          0x80002370       0xb4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(div.o)
+                0x80002370                __divsi3
+                0x80002378                __hidden___udivsi3
+                0x80002378                __udivsi3
+                0x800023c0                __umodsi3
+                0x800023f4                __modsi3
+ *(.gnu.linkonce.t.*)
+
+.rela.dyn       0x80002424        0x0
+ .rela.text._sbrk
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.sdata.curbrk.0
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.init     0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.text.__libc_init_array
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.text.__libc_fini_array
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.text.__register_exitproc
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .rela.text._vfprintf_r
+                0x80002424        0x0 ./src/bsp/hbird-e200/stubs/_exit.o
+
+.fini
+ *(SORT_NONE(.fini))
+                0x80002424                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__etext = .)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (etext = .)
+                0x80002424                        PROVIDE (_eitcm = .)
+
+.preinit_array  0x80002424        0x0
+                0x80002424                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array)
+                0x80002424                        PROVIDE (__preinit_array_end = .)
+
+.init_array     0x80002424        0x0
+                0x80002424                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+                0x80002424                        PROVIDE (__init_array_end = .)
+
+.fini_array     0x80002424        0x0
+                0x80002424                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+                0x80002424                        PROVIDE (__fini_array_end = .)
+
+.ctors
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+
+.dtors
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+                0x80002424                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (_eitcm = .)
+
+.lalign         0x80002424        0x0
+                0x80002424                        . = ALIGN (0x4)
+                0x80002424                        PROVIDE (_data_lma = .)
+
+.dalign         0x90000000        0x0 load address 0x80002424
+                0x90000000                        . = ALIGN (0x4)
+                0x90000000                        PROVIDE (_data = .)
+
+.data           0x90000000      0x148 load address 0x80002424
+ *(.rdata)
+ *(.rodata .rodata.*)
+ .rodata._exit.str1.4
+                0x90000000       0x81 ./src/bsp/hbird-e200/stubs/_exit.o
+                                 0x23 (size before relaxing)
+ .rodata.write_hex.str1.4
+                0x90000081        0x3 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .rodata.handle_trap.str1.4
+                0x90000081        0x6 ./src/bsp/hbird-e200/env/init.o
+ .rodata._init.str1.4
+                0x90000081       0x15 ./src/bsp/hbird-e200/env/init.o
+ .rodata._vfprintf_r.str1.4
+                0x90000081       0x13 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .rodata._printf_i.str1.4
+                0x90000081       0x25 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ *fill*         0x90000081        0x3 
+ .rodata._printf_i
+                0x90000084       0x58 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ *(.gnu.linkonce.r.*)
+ *(.data .data.*)
+ .data.__sglue  0x900000dc        0xc /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x900000dc                __sglue
+ .data._impure_data
+                0x900000e8       0x4c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+                0x900000e8                _impure_data
+ *(.gnu.linkonce.d.*)
+                0x90000138                        . = ALIGN (0x8)
+ *fill*         0x90000134        0x4 
+                0x90000938                        PROVIDE (__global_pointer$ = (. + 0x800))
+ *(.sdata .sdata.*)
+ .sdata.curbrk.0
+                0x90000138        0x4 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .sdata._impure_ptr
+                0x9000013c        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+                0x9000013c                _impure_ptr
+ .sdata.__atexit_recursive_mutex
+                0x90000140        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+                0x90000140                __atexit_recursive_mutex
+ *(.gnu.linkonce.s.*)
+                0x90000148                        . = ALIGN (0x8)
+ *fill*         0x90000144        0x4 
+ *(.srodata.cst16)
+ *(.srodata.cst8)
+ *(.srodata.cst4)
+ *(.srodata.cst2)
+ *(.srodata .srodata.*)
+                0x90000148                        . = ALIGN (0x4)
+                0x90000148                        PROVIDE (_edata = .)
+                [!provide]                        PROVIDE (edata = .)
+                [!provide]                        PROVIDE (_fbss = .)
+                0x90000148                        PROVIDE (__bss_start = .)
+
+.bss            0x90000148      0x1e4
+ *(.sbss*)
+ .sbss.__stdio_exit_handler
+                0x90000148        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x90000148                __stdio_exit_handler
+ .sbss.errno    0x9000014c        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+                0x9000014c                errno
+ .sbss.__lock___malloc_recursive_mutex
+                0x90000150        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x90000150                __lock___malloc_recursive_mutex
+ *fill*         0x90000151        0x3 
+ .sbss.__lock___atexit_recursive_mutex
+                0x90000154        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x90000154                __lock___atexit_recursive_mutex
+ *fill*         0x90000155        0x3 
+ .sbss.__lock___sfp_recursive_mutex
+                0x90000158        0x1 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+                0x90000158                __lock___sfp_recursive_mutex
+ *fill*         0x90000159        0x3 
+ .sbss.__atexit
+                0x9000015c        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+                0x9000015c                __atexit
+ .sbss.__malloc_sbrk_start
+                0x90000160        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+                0x90000160                __malloc_sbrk_start
+ .sbss.__malloc_free_list
+                0x90000164        0x4 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+                0x90000164                __malloc_free_list
+ *(.gnu.linkonce.sb.*)
+ *(.bss .bss.*)
+ .bss.__sf      0x90000168      0x138 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+                0x90000168                __sf
+ .bss.__atexit0
+                0x900002a0       0x8c /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+                0x900002a0                __atexit0
+ *(.gnu.linkonce.b.*)
+ *(COMMON)
+                0x9000032c                        . = ALIGN (0x4)
+                0x90000330                        . = ALIGN (0x8)
+                0x90000330                        PROVIDE (_end = .)
+                [!provide]                        PROVIDE (end = .)
+
+.stack          0x90003800      0x800 load address 0x9000032c
+                0x90003800                        PROVIDE (_heap_end = .)
+                0x00000800                        . = __stack_size
+ *fill*         0x90003800      0x800 
+                0x90004000                        PROVIDE (_sp = .)
+OUTPUT(e203_uart_demo.elf elf32-littleriscv)
+
+.debug_info     0x00000000     0x12be
+ .debug_info    0x00000000      0x16e ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_info    0x0000016e       0xc3 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_info    0x00000231      0x303 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_info    0x00000534       0xa5 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_info    0x000005d9      0x12e ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_info    0x00000707       0xf5 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_info    0x000007fc       0xef ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_info    0x000008eb      0x18b ./src/bsp/hbird-e200/stubs/write.o
+ .debug_info    0x00000a76      0x19f ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_info    0x00000c15       0x25 ./src/bsp/hbird-e200/env/entry.o
+ .debug_info    0x00000c3a      0x572 ./src/bsp/hbird-e200/env/init.o
+ .debug_info    0x000011ac       0x25 ./src/bsp/hbird-e200/env/start.o
+ .debug_info    0x000011d1       0xed ./src/main.o
+
+.debug_abbrev   0x00000000      0xa5d
+ .debug_abbrev  0x00000000       0xf1 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_abbrev  0x000000f1       0x7c ./src/bsp/hbird-e200/stubs/close.o
+ .debug_abbrev  0x0000016d       0xfb ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_abbrev  0x00000268       0x58 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_abbrev  0x000002c0       0xbd ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_abbrev  0x0000037d       0xa5 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_abbrev  0x00000422       0xad ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_abbrev  0x000004cf       0xfe ./src/bsp/hbird-e200/stubs/write.o
+ .debug_abbrev  0x000005cd       0xfb ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_abbrev  0x000006c8       0x14 ./src/bsp/hbird-e200/env/entry.o
+ .debug_abbrev  0x000006dc      0x2d8 ./src/bsp/hbird-e200/env/init.o
+ .debug_abbrev  0x000009b4       0x14 ./src/bsp/hbird-e200/env/start.o
+ .debug_abbrev  0x000009c8       0x95 ./src/main.o
+
+.debug_loclists
+                0x00000000      0x36d
+ .debug_loclists
+                0x00000000       0x1d ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_loclists
+                0x0000001d       0x25 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_loclists
+                0x00000042       0x48 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_loclists
+                0x0000008a       0x2c ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_loclists
+                0x000000b6       0x57 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_loclists
+                0x0000010d       0x25 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_loclists
+                0x00000132       0x25 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_loclists
+                0x00000157       0xb4 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_loclists
+                0x0000020b       0x8c ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_loclists
+                0x00000297       0xc1 ./src/bsp/hbird-e200/env/init.o
+ .debug_loclists
+                0x00000358       0x15 ./src/main.o
+
+.debug_aranges  0x00000000      0x1f0
+ .debug_aranges
+                0x00000000       0x20 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_aranges
+                0x00000020       0x20 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_aranges
+                0x00000040       0x20 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_aranges
+                0x00000060       0x20 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_aranges
+                0x00000080       0x20 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_aranges
+                0x000000a0       0x20 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_aranges
+                0x000000c0       0x20 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_aranges
+                0x000000e0       0x20 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_aranges
+                0x00000100       0x20 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_aranges
+                0x00000120       0x20 ./src/bsp/hbird-e200/env/entry.o
+ .debug_aranges
+                0x00000140       0x70 ./src/bsp/hbird-e200/env/init.o
+ .debug_aranges
+                0x000001b0       0x20 ./src/bsp/hbird-e200/env/start.o
+ .debug_aranges
+                0x000001d0       0x20 ./src/main.o
+
+.debug_rnglists
+                0x00000000      0x176
+ .debug_rnglists
+                0x00000000       0x14 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_rnglists
+                0x00000014       0x13 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_rnglists
+                0x00000027       0x13 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_rnglists
+                0x0000003a       0x13 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_rnglists
+                0x0000004d       0x13 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_rnglists
+                0x00000060       0x13 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_rnglists
+                0x00000073       0x13 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_rnglists
+                0x00000086       0x20 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_rnglists
+                0x000000a6       0x29 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_rnglists
+                0x000000cf       0x88 ./src/bsp/hbird-e200/env/init.o
+ .debug_rnglists
+                0x00000157       0x1f ./src/main.o
+
+.debug_macro    0x00000000     0x50c0
+ .debug_macro   0x00000000      0x1dd ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000001dd      0x7ba ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00000997       0x22 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000009b9       0x8e ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00000a47       0x51 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00000a98      0x190 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00000c28      0x370 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00000f98       0x6e ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001006       0x19 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000101f       0x3b ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000105a       0x34 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000108e       0x10 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000109e       0x10 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000010ae       0x16 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000010c4       0x4a ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000110e       0x34 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001142       0x6a ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000011ac       0x1c ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000011c8       0x52 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000121a       0x22 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000123c       0x10 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000124c       0x52 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000129e       0xcf ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000136d       0x1c ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001389       0x3d ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000013c6      0x51a ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000018e0       0x1c ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000018fc       0x22 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x0000191e      0x1a2 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001ac0       0x2e ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001aee       0x70 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001b5e       0x5e ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001bbc       0xa0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001c5c      0x130 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001d8c       0x58 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001de4      0x1f0 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00001fd4      0x103 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000020d7      0x1df ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000022b6       0x1f ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x000022d5       0x4c ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_macro   0x00002321       0xe4 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00002405       0x10 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00002415       0x10 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00002425       0x58 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x0000247d      0x1de ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x0000265b      0x23c ./src/bsp/hbird-e200/stubs/close.o
+ .debug_macro   0x00002897      0x1dc ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002a73       0x16 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002a89       0x3c ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002ac5       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002ad5       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002ae5       0x10 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002af5       0x35 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002b2a      0x12c ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_macro   0x00002c56      0x152 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_macro   0x00002da8      0x194 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_macro   0x00002f3c      0x21a ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00003156      0x20b ./src/bsp/hbird-e200/stubs/read.o
+ .debug_macro   0x00003361       0x54 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_macro   0x000033b5      0x21a ./src/bsp/hbird-e200/stubs/write.o
+ .debug_macro   0x000035cf      0x1d8 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_macro   0x000037a7      0x245 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x000039ec       0x10 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x000039fc     0x15c4 ./src/bsp/hbird-e200/env/init.o
+ .debug_macro   0x00004fc0      0x100 ./src/main.o
+
+.debug_line     0x00000000     0x16d9
+ .debug_line    0x00000000      0x1a7 ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_line    0x000001a7       0xbb ./src/bsp/hbird-e200/stubs/close.o
+ .debug_line    0x00000262      0x163 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_line    0x000003c5       0xf0 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_line    0x000004b5      0x125 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_line    0x000005da      0x155 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_line    0x0000072f       0xee ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_line    0x0000081d      0x22f ./src/bsp/hbird-e200/stubs/write.o
+ .debug_line    0x00000a4c      0x294 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_line    0x00000ce0       0x6e ./src/bsp/hbird-e200/env/entry.o
+ .debug_line    0x00000d4e      0x685 ./src/bsp/hbird-e200/env/init.o
+ .debug_line    0x000013d3      0x134 ./src/bsp/hbird-e200/env/start.o
+ .debug_line    0x00001507      0x1d2 ./src/main.o
+
+.debug_str      0x00000000     0xf66c
+ .debug_str     0x00000000     0xf66c ./src/bsp/hbird-e200/stubs/_exit.o
+                               0x8b27 (size before relaxing)
+ .debug_str     0x0000f66c     0x5e60 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_str     0x0000f66c     0x7fb4 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_str     0x0000f66c     0x6331 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_str     0x0000f66c     0x7900 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_str     0x0000f66c     0xa0bf ./src/bsp/hbird-e200/stubs/read.o
+ .debug_str     0x0000f66c     0x44cd ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_str     0x0000f66c     0xa0f5 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_str     0x0000f66c     0x8b34 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_str     0x0000f66c       0x66 ./src/bsp/hbird-e200/env/entry.o
+ .debug_str     0x0000f66c     0xec24 ./src/bsp/hbird-e200/env/init.o
+ .debug_str     0x0000f66c       0x66 ./src/bsp/hbird-e200/env/start.o
+ .debug_str     0x0000f66c     0xb65a ./src/main.o
+
+.debug_line_str
+                0x00000000      0x4cd
+ .debug_line_str
+                0x00000000      0x4cd ./src/bsp/hbird-e200/stubs/_exit.o
+                                0x3a9 (size before relaxing)
+ .debug_line_str
+                0x000004cd      0x269 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_line_str
+                0x000004cd      0x314 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_line_str
+                0x000004cd      0x2d2 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_line_str
+                0x000004cd      0x2f5 ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_line_str
+                0x000004cd      0x3cc ./src/bsp/hbird-e200/stubs/read.o
+ .debug_line_str
+                0x000004cd      0x20b ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_line_str
+                0x000004cd      0x3cf ./src/bsp/hbird-e200/stubs/write.o
+ .debug_line_str
+                0x000004cd      0x3b5 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_line_str
+                0x000004cd       0x58 ./src/bsp/hbird-e200/env/entry.o
+ .debug_line_str
+                0x000004cd      0x3bb ./src/bsp/hbird-e200/env/init.o
+ .debug_line_str
+                0x000004cd       0x58 ./src/bsp/hbird-e200/env/start.o
+ .debug_line_str
+                0x000004cd      0x2d0 ./src/main.o
+
+.comment        0x00000000       0x33
+ .comment       0x00000000       0x33 ./src/bsp/hbird-e200/stubs/_exit.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/close.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/fstat.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/isatty.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/lseek.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/read.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/write.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .comment       0x00000033       0x34 ./src/bsp/hbird-e200/env/init.o
+ .comment       0x00000033       0x34 ./src/main.o
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+ .comment       0x00000033       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+
+.riscv.attributes
+                0x00000000       0x4f
+ .riscv.attributes
+                0x00000000       0x4b ./src/bsp/hbird-e200/stubs/_exit.o
+ .riscv.attributes
+                0x0000004b       0x4b ./src/bsp/hbird-e200/stubs/close.o
+ .riscv.attributes
+                0x00000096       0x4b ./src/bsp/hbird-e200/stubs/fstat.o
+ .riscv.attributes
+                0x000000e1       0x4b ./src/bsp/hbird-e200/stubs/isatty.o
+ .riscv.attributes
+                0x0000012c       0x4b ./src/bsp/hbird-e200/stubs/lseek.o
+ .riscv.attributes
+                0x00000177       0x4b ./src/bsp/hbird-e200/stubs/read.o
+ .riscv.attributes
+                0x000001c2       0x4b ./src/bsp/hbird-e200/stubs/sbrk.o
+ .riscv.attributes
+                0x0000020d       0x4b ./src/bsp/hbird-e200/stubs/write.o
+ .riscv.attributes
+                0x00000258       0x4b ./src/bsp/hbird-e200/stubs/write_hex.o
+ .riscv.attributes
+                0x000002a3       0x4d ./src/bsp/hbird-e200/env/entry.o
+ .riscv.attributes
+                0x000002f0       0x4f ./src/bsp/hbird-e200/env/init.o
+ .riscv.attributes
+                0x0000033f       0x4d ./src/bsp/hbird-e200/env/start.o
+ .riscv.attributes
+                0x0000038c       0x4f ./src/main.o
+ .riscv.attributes
+                0x000003db       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-atexit.o)
+ .riscv.attributes
+                0x0000040f       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-exit.o)
+ .riscv.attributes
+                0x00000443       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-findfp.o)
+ .riscv.attributes
+                0x00000477       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fwalk.o)
+ .riscv.attributes
+                0x000004ab       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-printf.o)
+ .riscv.attributes
+                0x000004df       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-stdio.o)
+ .riscv.attributes
+                0x00000513       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-closer.o)
+ .riscv.attributes
+                0x00000547       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-reent.o)
+ .riscv.attributes
+                0x0000057b       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-impure.o)
+ .riscv.attributes
+                0x000005af       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lseekr.o)
+ .riscv.attributes
+                0x000005e3       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-readr.o)
+ .riscv.attributes
+                0x00000617       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-writer.o)
+ .riscv.attributes
+                0x0000064b       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-init.o)
+ .riscv.attributes
+                0x0000067f       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fini.o)
+ .riscv.attributes
+                0x000006b3       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-lock.o)
+ .riscv.attributes
+                0x000006e7       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sysisatty.o)
+ .riscv.attributes
+                0x0000071b       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-syswrite.o)
+ .riscv.attributes
+                0x0000074f       0x32 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memset.o)
+ .riscv.attributes
+                0x00000781       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__atexit.o)
+ .riscv.attributes
+                0x000007b5       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-__call_atexit.o)
+ .riscv.attributes
+                0x000007e9       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-freer.o)
+ .riscv.attributes
+                0x0000081d       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mallocr.o)
+ .riscv.attributes
+                0x00000851       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-mlock.o)
+ .riscv.attributes
+                0x00000885       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf.o)
+ .riscv.attributes
+                0x000008b9       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-nano-vfprintf_i.o)
+ .riscv.attributes
+                0x000008ed       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fflush.o)
+ .riscv.attributes
+                0x00000921       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wbuf.o)
+ .riscv.attributes
+                0x00000955       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-wsetup.o)
+ .riscv.attributes
+                0x00000989       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-memchr.o)
+ .riscv.attributes
+                0x000009bd       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-sbrkr.o)
+ .riscv.attributes
+                0x000009f1       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-makebuf.o)
+ .riscv.attributes
+                0x00000a25       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-fstatr.o)
+ .riscv.attributes
+                0x00000a59       0x34 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/../../../../riscv-none-elf/lib/rv32ia/ilp32/libg_nano.a(libc_a-isattyr.o)
+ .riscv.attributes
+                0x00000a8d       0x32 /opt/xpack-riscv-none-elf-gcc-13.3.0-2/bin/../lib/gcc/riscv-none-elf/13.3.0/rv32ia/ilp32/libgcc.a(div.o)
+
+.debug_frame    0x00000000      0x2a8
+ .debug_frame   0x00000000       0x2c ./src/bsp/hbird-e200/stubs/_exit.o
+ .debug_frame   0x0000002c       0x20 ./src/bsp/hbird-e200/stubs/close.o
+ .debug_frame   0x0000004c       0x34 ./src/bsp/hbird-e200/stubs/fstat.o
+ .debug_frame   0x00000080       0x20 ./src/bsp/hbird-e200/stubs/isatty.o
+ .debug_frame   0x000000a0       0x2c ./src/bsp/hbird-e200/stubs/lseek.o
+ .debug_frame   0x000000cc       0x20 ./src/bsp/hbird-e200/stubs/read.o
+ .debug_frame   0x000000ec       0x20 ./src/bsp/hbird-e200/stubs/sbrk.o
+ .debug_frame   0x0000010c       0x38 ./src/bsp/hbird-e200/stubs/write.o
+ .debug_frame   0x00000144       0x48 ./src/bsp/hbird-e200/stubs/write_hex.o
+ .debug_frame   0x0000018c       0xfc ./src/bsp/hbird-e200/env/init.o
+ .debug_frame   0x00000288       0x20 ./src/main.o
