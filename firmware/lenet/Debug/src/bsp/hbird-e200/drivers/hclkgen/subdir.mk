@@ -17,7 +17,7 @@ C_DEPS += \
 src/bsp/hbird-e200/drivers/hclkgen/%.o: ../src/bsp/hbird-e200/drivers/hclkgen/%.c
 	@echo 'Building file: $<'
 	@echo 'Invoking: GNU RISC-V Cross C Compiler'
-	-$(PREFIX)$(CC) -march=$(ARCH) -mabi=ilp32 -mcmodel=medlow -msmall-data-limit=8 -mdiv -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common  -g3 \
+	$(PREFIX)$(CC) -march=$(ARCH) -mabi=ilp32 -mcmodel=medlow -msmall-data-limit=8 -mdiv -O2 -fmessage-length=0 -fsigned-char -ffunction-sections -fdata-sections -fno-common  -g3 \
 	-I"../src" \
 	-I"../src/bsp" \
 	-I"../src/bsp/hbird-e200" \

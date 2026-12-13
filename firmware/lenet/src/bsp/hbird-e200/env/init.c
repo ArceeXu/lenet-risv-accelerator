@@ -7,7 +7,6 @@
 #include "encoding.h"
 
 //typedef unsigned int  size_t;
-extern int main(int argc, char** argv);
 extern void trap_entry();
 
 static unsigned long mtime_lo(void)
@@ -113,7 +112,7 @@ static void uart_init(size_t baud_rate)
 {
   GPIO_REG(GPIO_IOF_SEL) &= ~IOF0_UART0_MASK;
   GPIO_REG(GPIO_IOF_EN) |= IOF0_UART0_MASK;
-  UART0_REG(UART_REG_DIV) = get_cpu_freq() / baud_rate - 1;
+  UART0_REG(UART_REG_DIV) = SYSTEM_CLK_FREQ / baud_rate - 1;
   UART0_REG(UART_REG_TXCTRL) |= UART_TXEN;
   UART0_REG(UART_REG_RXCTRL) |= UART_RXEN;
 }
@@ -145,8 +144,6 @@ void _init()
 {
   #ifndef NO_INIT
   uart_init(115200);
-
-  printf("\nCore freq at %d Hz\n", get_cpu_freq());
 
   write_csr(mtvec, &trap_entry);
   #endif

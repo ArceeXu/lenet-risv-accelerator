@@ -1,4 +1,11 @@
-iverilog -g2005-sv -o wave.out -I ../rtl/core ./sys_tb_top.sv ^
+iverilog -g2005-sv -s sys_tb_top -o wave.out -I ../rtl/core ./sys_tb_top.sv ^
+../rtl/ip/lenet_icb_reg.v ^
+../rtl/ip/feature_ram.v ^
+../rtl/ip/weight_rom.v ^
+../rtl/ip/activation.v ^
+../rtl/ip/pool.v ^
+../rtl/ip/fc.v ^
+../rtl/ip/ops.v ^
 ../rtl/core/e203_defines.v ^
 ../rtl/core/e203_biu.v ^
 ../rtl/core/e203_clk_ctrl.v ^

@@ -1,6 +1,21 @@
+# Python 缓存
 __pycache__/
 *.py[cod]
+
+# 编译产物
 *.o
 *.exe
 /build/
+
+# 个人开发环境
+.vscode/
+AGENTS.md
 Note.md
+
+# 个人实验目录
+/lenet-build/
+
+# 仿真波形
+*.vcd
+*.fst
+*.fsdb

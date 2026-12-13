@@ -4,14 +4,27 @@
 
 module sys_tb_top();
 
-  reg  clk;
+  reg clk = 0;
+  reg rst_n;
+  // GPIO16 为串口接收端，空闲时保持高电平。GPIO17 为串口发送端。
+  reg [31:0] gpio_in = 32'hffff_ffff;
+  wire [31:0] gpio_out;
+  wire uart_tx = gpio_out[17];
+  wire soc_reset_n = uut.reset_n;
+  wire rtc_clk = uut.lfextclk;
 
-  reg  rst_n;
+  `define MAIN uut.e203_soc_ins.u_e203_subsys_top.u_e203_subsys_main
+  `define REG_PORT `MAIN.u_e203_subsys_perips.u_lenet_icb_reg
+  wire [31:0] mtime_low = `MAIN.u_e203_subsys_clint.u_sirv_clint_top.u_sirv_clint.time_0;
+  wire [31:0] cmd_addr = `MAIN.u_e203_subsys_perips.qspi0_icb_cmd_addr;
+  `include "check_layers.svh"
+  `include "check_boot_icb.svh"
 
 `ifdef USING_IVERILOG
   initial begin
     $dumpfile("waveout.vcd");
-    $dumpvars(0, clk, rst_n, gpio_out);
+    $dumpvars(0, clk, rst_n, soc_reset_n, rtc_clk, mtime_low, gpio_out, uart_tx, cmd_addr);
+    $dumpvars(1, `REG_PORT);
   end
  `endif
 
@@ -23,26 +36,21 @@ module sys_tb_top();
 `endif
 
   initial begin
+    if ($test$plusargs("check")) begin
+      if ($test$plusargs("layers")) #12ms; else #5ms;
+      $fatal(1, "Timeout waiting for E203 checks");
+    end
     #80ms;
     $finish;
   end
 
   initial begin
 
-    clk        <=0;
-
     rst_n      <=0;
     #320us rst_n <=1;
   end
 
   always #10 clk = ~clk; // 50 MHz
-
-//--------------UART data transfer--------------//  
-
-  //uart tx signal
-  reg [31:0] gpio_in = 32'hffff_ffff; // default value bit 16 (uart_tx) should be 1
-  //uart rx signal
-  wire [31:0] gpio_out;  // bit 17 is uart rx. 
 
     e203_soc_demo uut (
         .clk_in              (clk),  
@@ -72,4 +80,6 @@ module sys_tb_top();
         .aon_pmu_vddpaden    () 
     );
 
+  `undef REG_PORT
+  `undef MAIN
 endmodule
