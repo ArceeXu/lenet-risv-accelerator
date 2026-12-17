@@ -1,0 +1,15 @@
+loading firmware from simulator
+
+VCD info: dumpfile waveout.vcd opened for output.
+ICB cmd 0 t=1006110 read=1 addr=10014004 wdata=10014000 mask=f
+ICB rsp 0 t=1006130 rdata=00000000
+ICB cmd 1 t=1006310 read=0 addr=10014004 wdata=12345678 mask=f
+ICB rsp 1 t=1006330 rdata=00000000
+ICB cmd 2 t=1006430 read=1 addr=10014004 wdata=00000000 mask=f
+ICB rsp 2 t=1006450 rdata=12345678
+ICB cmd 3 t=1006610 read=0 addr=10014004 wdata=a5c35a3c mask=f
+ICB rsp 3 t=1006630 rdata=00000000
+ICB cmd 4 t=1006730 read=1 addr=10014004 wdata=00000000 mask=f
+ICB rsp 4 t=1006750 rdata=a5c35a3c
+UART decoded LENET_BOOT_01
+PASS: FULL=7

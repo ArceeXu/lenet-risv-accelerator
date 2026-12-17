@@ -1,8 +1,10 @@
 # 课题3 Lenet 手写识别加速器代码说明
 
+[卷积变更、代码结构与验证入口](docs/conv_evidence/README.md)
+
 本项目使用 MNIST 训练 LeNet，将浮点模型转换为 INT8 整数模型，再用 C 复现推理，为后续 E203 SoC 与 Verilog 加速器提供参考。使用的开发板为tang mega 138K。
 
-已完成模型训练、8 位整数（INT8）量化和电脑端 C 推理复现。E203 片上系统（SoC）已通过片内总线（ICB）控制池化和全连接。在 Icarus Verilog 联合仿真中，处理器从样本 0000 的中间特征开始，分别运行第三层全连接（FC3）和第二次池化（Pool2）到 FC3 的四层连续计算。两次均通过串口输出预测数字 7。卷积、整网性能测试和上板验证仍待完成。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
+已完成模型训练、8 位整数（INT8）量化和电脑端 C 推理复现。E203 片上系统（SoC）已通过片内总线（ICB）控制池化和全连接。在 Icarus Verilog 联合仿真中，处理器从样本 0000 的中间特征开始，分别运行第三层全连接（FC3）和第二次池化（Pool2）到 FC3 的四层连续计算。两次均通过串口输出预测数字 7。[卷积模块](docs/conv_lab.md)已完成两层卷积和整网联合仿真，尚未上板。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
 
 在 Ubuntu 仓库根目录执行 `bash sim/run_boot_icb.sh layers`，可在独立临时目录重建固件，检查串口、寄存器和逐层写回。去掉 `layers` 可单独检查启动和寄存器。通过条件、波形读法和人工智能辅助范围见[固件说明](firmware/lenet/README.md)。
 
@@ -84,7 +86,7 @@ README.md      使用说明
 | `rtl/ip/activation.v`        | 再量化、饱和与可选 ReLU，已进行算子仿真                                                                   |
 | `rtl/ip/pool.v`              | 2×2 最大池化，已进行算子仿真                                                                             |
 | `rtl/ip/fc.v`                | 全连接计算，已进行算子仿真                                                                                |
-| `rtl/ip/ops.v`               | 池化与全连接算子选择和控制，已进行算子仿真                                                                |
+| `rtl/ip/ops.v`               | 卷积、池化与全连接算子选择和控制，已进行算子仿真                                                                |
 | `rtl/ip/weight_rom.v`        | 读取 Conv1、Conv2、FC1、FC2、FC3 的 INT8 权重、INT32 偏置及再量化参数，按层和地址同步读取，已测试全连接参数读取 |
 | `rtl/ip/feature_ram.v`       | 两块各 3456 字节的 INT8 特征图缓冲区，已测试写回和读回                                                      |
 | `rtl/ip/lenet_icb_reg.v`     | 控制寄存器、特征存储区选择和算子连接，已通过 E203 固件联合仿真 |

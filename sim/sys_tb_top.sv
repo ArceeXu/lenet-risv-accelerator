@@ -37,7 +37,7 @@ module sys_tb_top();
 
   initial begin
     if ($test$plusargs("check")) begin
-      if ($test$plusargs("layers")) #12ms; else #5ms;
+      if ($test$plusargs("full")) #18ms; else if ($test$plusargs("layers")) #12ms; else #5ms;
       $fatal(1, "Timeout waiting for E203 checks");
     end
     #80ms;

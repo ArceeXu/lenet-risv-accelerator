@@ -7,6 +7,9 @@ __pycache__/
 *.exe
 /build/
 
+# 仿真波形与临时文件
+*.vcd
+results/conv1_sim.txt
 # 个人开发环境
 .vscode/
 AGENTS.md
@@ -19,3 +22,4 @@ Note.md
 *.vcd
 *.fst
 *.fsdb
+/sim/obj_dir/

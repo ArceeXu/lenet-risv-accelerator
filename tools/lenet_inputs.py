@@ -1,4 +1,4 @@
-"""将两段激活输出转为固件输入。只接受逐行保存的十六进制字节。"""
+"""将图像和中间特征转为固件输入。只接受逐行保存的十六进制字节。"""
 from pathlib import Path
 import sys
 
@@ -15,5 +15,5 @@ def array(path, count):
 
 if __name__ == "__main__":
     sample, header = map(Path, sys.argv[1:])
-    header.write_text(array(sample / "relu4.mem", 84) +
+    header.write_text(array(sample / "pool1.mem", 864) + array(sample / "input.mem", 784) + array(sample / "relu4.mem", 84) +
                       array(sample / "relu2.mem", 1024), encoding="ascii")

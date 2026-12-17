@@ -53,7 +53,7 @@ SAMPLE_DIR := ../../../data/test_vectors/int8/sample_0000
 INPUT_SCRIPT := ../../../tools/lenet_inputs.py
 src/main.o: lenet_inputs.h
 
-lenet_inputs.h: $(INPUT_SCRIPT) $(SAMPLE_DIR)/relu4.mem $(SAMPLE_DIR)/relu2.mem
+lenet_inputs.h: $(INPUT_SCRIPT) $(SAMPLE_DIR)/input.mem $(SAMPLE_DIR)/pool1.mem $(SAMPLE_DIR)/relu4.mem $(SAMPLE_DIR)/relu2.mem
 	$(PYTHON) $(INPUT_SCRIPT) $(SAMPLE_DIR) $@
 
 # Tool invocations

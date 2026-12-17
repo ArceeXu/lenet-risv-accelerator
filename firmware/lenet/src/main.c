@@ -24,7 +24,7 @@ enum { BUSY = 1, DONE = 2, ERROR = 4, POLL_LIMIT = 100000 };
 
 // 通过调试器可检查每次独立实验的得分和各层忙碌周期。
 static volatile int8_t scores[2][10];
-static volatile uint32_t layer_cycles[2][5];
+static volatile uint32_t layer_cycles[2][7];
 
 static int run_layer(unsigned trial, unsigned op, unsigned bank)
 {
@@ -43,6 +43,9 @@ static int run_layer(unsigned trial, unsigned op, unsigned bank)
     return 0;
 }
 
+#ifdef LENET_BENCH
+#include "bench.h"
+#endif
 static int classify(unsigned trial, const uint8_t *input, unsigned count, unsigned first_op)
 {
     unsigned bank = 0;
@@ -59,7 +62,9 @@ static int classify(unsigned trial, const uint8_t *input, unsigned count, unsign
             if ((uint8_t)LENET_DATA_READ != input[i])
                 return -1;
     }
-    for (unsigned op = first_op; op <= FC3; ++op) {
+    static const unsigned order[] = {5,0,6,1,2,3,4};
+    for (unsigned j = first_op == 5 ? 0 : first_op + 2; j < 7; ++j) {
+        unsigned op = order[j];
         if (!run_layer(trial, op, bank))
             return -1;
         bank ^= 1u;
@@ -82,6 +87,13 @@ static int classify(unsigned trial, const uint8_t *input, unsigned count, unsign
 
 static void run_demo(void)
 {
+#ifdef LENET_FULL
+    int result = classify(0, input_input, sizeof input_input, 5);
+    char msg[] = "FULL=?";
+    if (result >= 0) msg[5] = result + 48;
+    puts(msg);
+    return;
+#endif
     char single[] = "FC3=?";
     char chain[] = "CHAIN=?";
     int digit = classify(0, relu4_input, sizeof relu4_input, FC3);
@@ -109,7 +121,12 @@ int main(void)
     if (check_register()) {
         puts("ICB_PASS");
 #ifndef LENET_BOOT_ONLY
+#ifdef LENET_BENCH
+        int a=measure(0), b=measure(1);
+        puts(a && b ? "BENCH_OK" : "FAIL");
+#else
         run_demo();
+#endif
 #endif
     } else {
         puts("ICB_FAIL");

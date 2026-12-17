@@ -40,7 +40,7 @@ module lenet_icb_reg (
     // 空闲时处理器访问选中的区。运算时从该区取输入，向另一区写结果。
     wire rd_en, wr_en;
     wire [11:0] rd_addr;
-    wire [9:0] wr_addr;
+    wire [11:0] wr_addr;
     wire signed [7:0] rd_data, wr_data, weight_data;
     wire [14:0] weight_addr;
     wire [6:0] param_addr;
@@ -48,7 +48,7 @@ module lenet_icb_reg (
     wire [5:0] shift;
     wire ram_wr_en = wr_en || host_write;
     wire ram_wr_bank = wr_en ? !bank : bank;
-    wire [11:0] ram_wr_addr = wr_en ? {2'b0, wr_addr} : data_addr;
+    wire [11:0] ram_wr_addr = wr_en ? wr_addr : data_addr;
     wire [7:0] ram_wr_data = wr_en ? wr_data : cmd_wdata[7:0];
 
     feature_ram features (
@@ -59,7 +59,7 @@ module lenet_icb_reg (
     );
 
     weight_rom weights (
-        .clk(clk), .rd_en(rd_en && op >= 2), .layer(op),
+        .clk(clk), .rd_en(rd_en && op >= 2), .layer(op >= 5 ? op - 3'd5 : op),
         .weight_addr(weight_addr), .param_addr(param_addr), .weight(weight_data),
         .bias(bias), .multiplier(multiplier), .shift(shift)
     );
@@ -133,7 +133,7 @@ module lenet_icb_reg (
                                 error_latched <= 0;
                             end else error_latched <= 1;
                         end
-                        OP: if (!active && cmd_wdata <= 4) op <= cmd_wdata[2:0];
+                        OP: if (!active && cmd_wdata <= 6) op <= cmd_wdata[2:0];
                             else error_latched <= 1;
                         BANK: if (!active && cmd_wdata <= 1) bank <= cmd_wdata[0];
                               else error_latched <= 1;

@@ -8,7 +8,7 @@ module tb_lenet_ops;
     wire [11:0] rd_addr;
     wire [14:0] weight_addr;
     wire [6:0] param_addr;
-    wire [9:0] wr_addr;
+    wire [11:0] wr_addr;
     wire signed [7:0] wr_data;
     reg signed [7:0] rd_data, weight_data;
     reg signed [31:0] bias, multiplier;
@@ -33,7 +33,7 @@ module tb_lenet_ops;
             end
         end
         if (wr_en) begin
-            if (count >= n_out || wr_addr !== count[9:0] ||
+            if (count >= n_out || wr_addr !== count[11:0] ||
                 (^wr_data === 1'bx) || wr_data !== expected[count])
                 $fatal(1,"sample=%0d op=%0d addr=%0d got=%0d expected[%0d]=%0d",
                        sample,op,wr_addr,wr_data,count,expected[count]);

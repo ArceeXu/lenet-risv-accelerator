@@ -1,0 +1,9 @@
+2026-12-17 | 60f5c96 | WSL
+All full-network INT8 layer checks passed.
+PASS: 10 samples x 5 layers
+PASS: LENET_BOOT_01 ICB_PASS commands=5 responses=5 mtime=75
+PASS: FC3 and Pool2-FC1-FC2-FC3 UART=7,7 commands=9249 responses=9249
+PASS: FULL=7
+BENCH_OK
+PASS PyTorch 2.11.0+cpu conv 1 points 34560
+PASS PyTorch 2.11.0+cpu conv 2 points 10240

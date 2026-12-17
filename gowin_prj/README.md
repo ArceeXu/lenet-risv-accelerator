@@ -28,10 +28,12 @@
 | 2  | 256       | 120       | ReLU           |
 | 3  | 120       | 84        | ReLU           |
 | 4  | 84        | 10        | 保留有符号分数 |
+| 5  | 1×28×28 | 6×24×24 | Conv1 + ReLU |
+| 6  | 6×12×12 | 16×8×8 | Conv2 + ReLU |
 
 - rd_en 有效的上升沿按 rd_addr 读取特征，下一周期返回 rd_data。全连接同时按 weight_addr 读取 OI 权重，按 param_addr 读取 bias、multiplier、shift。读使能为低时保持输出。所有地址均为层内元素下标。
 - wr_en 有效的上升沿把 wr_data 写入目标缓冲区的 wr_addr。源与目标分开。Pool2 的 CHW 连续输出即 FC1 输入。
-- 卷积输出可独立实例化 lenet_activation，按输出通道提供参数，relu 接 1。连续输入时用 out_valid 接收每个有效输出。
+- conv.v 已实例化 lenet_activation。写回地址为 12 位，按通道和空间位置寻址。完整网络在根目录运行 `bash sim/run_boot_icb.sh full`，详见[卷积验证说明](../docs/conv_evidence/README.md)。
 - E203 固件逐层启动 `lenet_ops`，硬件保持完成状态供处理器轮询。在仓库根目录运行 `bash sim/run_boot_icb.sh layers` 可复现联合仿真。
 
 ## 独立仿真
@@ -42,7 +44,7 @@
 out=$(mktemp -d /tmp/lenet_ops.XXXXXXXX)
 mkdir "$out/sim"
 ln -s "$PWD/data" "$out/data"
-iverilog -g2012 -s tb_lenet_ops -o "$out/sim/ops" sim/tb_lenet_ops.sv rtl/ip/{activation,pool,fc,ops}.v &&
+iverilog -g2012 -s tb_lenet_ops -o "$out/sim/ops" sim/tb_lenet_ops.sv rtl/ip/{activation,pool,fc,conv,ops}.v &&
     (cd "$out/sim" && vvp ops +wave)
 ```
 

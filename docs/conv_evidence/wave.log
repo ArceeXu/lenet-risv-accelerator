@@ -1,0 +1,9 @@
+relu1 PASS launch=31550ns first_write=35170ns done_sample=437790ns busy=20311 writes=3456
+relu2 PASS launch=472510ns first_write=523630ns done_sample=738150ns busy=13281 writes=1024
+relu1 PASS launch=2016310ns first_write=2019930ns done_sample=2422550ns busy=20311 writes=3456
+pool1 PASS launch=2423450ns first_write=2423610ns done_sample=2561710ns busy=6912 writes=864
+relu2 PASS launch=2562410ns first_write=2613530ns done_sample=2828050ns busy=13281 writes=1024
+pool2 PASS launch=2828750ns first_write=2828910ns done_sample=2869730ns busy=2048 writes=256
+relu3 PASS launch=2870470ns first_write=2880790ns done_sample=4108890ns busy=61920 writes=120
+relu4 PASS launch=4109650ns first_write=4114530ns done_sample=4519590ns busy=20496 writes=84
+fc3 PASS launch=4520310ns first_write=4523750ns done_sample=4554730ns busy=1720 writes=10

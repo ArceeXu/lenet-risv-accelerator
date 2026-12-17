@@ -1,0 +1,21 @@
+VCD info: dumpfile ../build/conv.vcd opened for output.
+PASS sample=0 conv1 acc+relu=3456 cycles=20311
+PASS sample=0 conv2 acc+relu=1024 cycles=13281
+PASS sample=1 conv1 acc+relu=3456 cycles=20311
+PASS sample=1 conv2 acc+relu=1024 cycles=13281
+PASS sample=2 conv1 acc+relu=3456 cycles=20311
+PASS sample=2 conv2 acc+relu=1024 cycles=13281
+PASS sample=3 conv1 acc+relu=3456 cycles=20311
+PASS sample=3 conv2 acc+relu=1024 cycles=13281
+PASS sample=4 conv1 acc+relu=3456 cycles=20311
+PASS sample=4 conv2 acc+relu=1024 cycles=13281
+PASS sample=5 conv1 acc+relu=3456 cycles=20311
+PASS sample=5 conv2 acc+relu=1024 cycles=13281
+PASS sample=6 conv1 acc+relu=3456 cycles=20311
+PASS sample=6 conv2 acc+relu=1024 cycles=13281
+PASS sample=7 conv1 acc+relu=3456 cycles=20311
+PASS sample=7 conv2 acc+relu=1024 cycles=13281
+PASS sample=8 conv1 acc+relu=3456 cycles=20311
+PASS sample=8 conv2 acc+relu=1024 cycles=13281
+PASS sample=9 conv1 acc+relu=3456 cycles=20311
+PASS sample=9 conv2 acc+relu=1024 cycles=13281

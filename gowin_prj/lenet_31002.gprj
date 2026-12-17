@@ -153,6 +153,7 @@
         <File path="../rtl/ip/activation.v" type="file.verilog" enable="1"/>
         <File path="../rtl/ip/pool.v" type="file.verilog" enable="1"/>
         <File path="../rtl/ip/fc.v" type="file.verilog" enable="1"/>
+        <File path="../rtl/ip/conv.v" type="file.verilog" enable="1"/>
         <File path="../rtl/ip/ops.v" type="file.verilog" enable="1"/>
         <!-- Board top and constraints -->
         <File path="../rtl/board/lenet_31002.v" type="file.verilog" enable="1"/>
