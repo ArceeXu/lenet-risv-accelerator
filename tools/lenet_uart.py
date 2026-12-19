@@ -68,7 +68,7 @@ def main():
                         help="主机串口速率，默认 115200。本次 31002 调试器使用 460800")
     group.add_argument("--frames", type=Path, help="生成连续的二进制帧")
     group.add_argument("--check-log", type=Path, help="核对板级仿真日志")
-    parser.add_argument("--clock-mhz", type=int, choices=(25, 50), default=50,
+    parser.add_argument("--clock-mhz", type=int, choices=(25, 50), default=25,
                         help="处理器的实际时钟，须与所下载的固件和位流一致")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)

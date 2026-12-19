@@ -4,6 +4,8 @@
 
 module sys_tb_top();
 
+  // 直接驱动二分频后的处理器时钟，板级分频与上电复位由 bench_top 验证。
+  localparam integer CLK_PERIOD_NS = 40;
   reg clk = 0;
   reg rst_n;
   // GPIO16 为串口接收端，空闲时保持高电平。GPIO17 为串口发送端。
@@ -51,7 +53,7 @@ module sys_tb_top();
     #320us rst_n <=1;
   end
 
-  always #10 clk = ~clk; // 50 MHz
+  always #(CLK_PERIOD_NS / 2) clk = ~clk;
 
     e203_soc_demo uut (
         .clk_in              (clk),  

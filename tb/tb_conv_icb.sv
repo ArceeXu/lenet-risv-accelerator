@@ -21,7 +21,7 @@ module tb;
     reg [3455:0] seen;
     integer sample_id,l,i,n,cnt,idx;
     string dir;
-    wire signed [31:0] sum=dut.ops.conv.acc[dut.ops.conv.lane];
+    wire signed [31:0] sum=dut.ops.conv.quant.accumulator;
     wire signed [15:0] product=dut.ops.conv.mac[0].product;
     always @(posedge clk) begin
         if(dut.ops.conv.state==5) begin

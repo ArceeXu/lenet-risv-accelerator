@@ -96,7 +96,7 @@ always @(posedge clk) if ($test$plusargs("layers") && soc_reset_n) begin
     end
     if (`REG_PORT.done) begin
         if (!running || outputs != lengths[layer] || `REG_PORT.cycle_count !== clocks[layer] ||
-            $time - launch_time != (clocks[layer] + 1) * 20)
+            $time - launch_time != (clocks[layer] + 1) * CLK_PERIOD_NS)
             $fatal(1, "Unexpected completion layer=%0d writes=%0d cycles=%0d", layer, outputs, `REG_PORT.cycle_count);
         $display("Layer %0d op=%0d bank=%b->%b writes=%0d cycles=%0d start_ns=%0t",
                  layer, `REG_PORT.op, `REG_PORT.bank, !`REG_PORT.bank, outputs, `REG_PORT.cycle_count, launch_time);

@@ -15,6 +15,7 @@ for name, digest in json.loads(Path("manifest.json").read_text())["files_sha256"
         raise SystemExit(f"数据文件校验失败 {name}")
 PY
 )
+python3 gowin_prj/pack_params.py
 cd sim
 verilator --cc --exe --top-module lenet_icb_reg -Wno-fatal --Mdir "$out/obj" \
     ../rtl/ip/*.v "$PWD/evaluate_icb.cpp" > "$out/compile.log" 2>&1 || { tail -20 "$out/compile.log"; exit 1; }

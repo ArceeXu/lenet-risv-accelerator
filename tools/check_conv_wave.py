@@ -41,6 +41,8 @@ def rising_edges(path, full):
 
 def check(path, full):
     layers = LAYERS if full else [LAYERS[0], LAYERS[2]]
+    # 整网测试台使用 25 MHz，独立卷积测试台仍按 50 MHz 驱动。
+    period_ns = 40 if full else 20
     completed = 0
     active = False
     for t, v in rising_edges(path, full):
@@ -65,7 +67,7 @@ def check(path, full):
         if v.get('done') == '1':
             assert active and len(seen) == len(ref), t
             assert cycles == BUSY.get(op, cycles)
-            assert t - launch == (cycles + 1) * 20, (t, launch, cycles)
+            assert t - launch == (cycles + 1) * period_ns, (t, launch, cycles)
             print(f'{name} PASS launch={launch:.0f}ns first_write={first:.0f}ns '
                   f'done_sample={t:.0f}ns busy={cycles} writes={len(seen)}')
             active = False

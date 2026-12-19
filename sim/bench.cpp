@@ -7,7 +7,7 @@
 static double t;
 double sc_time_stamp() { return t; }
 
-// 50 MHz 下每个串口位占 434 拍。一帧含两字节同步头、784 个像素和两字节校验值。
+// 板载输入时钟 50 MHz，每个串口位占 434 个输入时钟周期。一帧含两字节同步头、784 个像素和两字节校验值。
 constexpr int BIT_CYCLES = 434;
 constexpr int PACKET_BYTES = 788;
 
@@ -15,9 +15,7 @@ int main(int argc, char **argv)
 {
     Vbench_top soc;
     std::string packets, line;
-    // 二分频工程由板级逻辑产生启动复位。默认工程继续由测试台按键复位。
-    const bool cold_start = argc > 1 && std::string(argv[argc - 1]) == "--cold-start";
-    if (cold_start) --argc;
+    if (argc > 2) return 4;
     const bool uart = argc == 2;
     if (uart) {
         std::ifstream file(argv[1], std::ios::binary);
@@ -29,9 +27,9 @@ int main(int argc, char **argv)
     bool armed = false, test_crc = true;
     const long long limit = 30000000LL + 5000000LL * (packets.size() / PACKET_BYTES);
     // 冷启动时先等板级计数器完成复位，随后等待 UART 发送脚进入空闲高电平。
-    const int reset_end = cold_start ? 65540 : 56000;
+    constexpr int RESET_END = 65540;
     for (long long i = 0; i < limit; ++i) {
-        soc.rst_n = cold_start || i < 40000 || i >= 56000;
+        soc.rst_n = 1;
         soc.rx = 1;
         if (send_cycle >= 0) {
             int symbol = send_cycle / BIT_CYCLES;
@@ -46,7 +44,7 @@ int main(int argc, char **argv)
         soc.clk = 0; soc.eval(); t += 10;
         soc.clk = 1; soc.eval(); t += 10;
         if (!armed) {
-            armed = soc.tx && i > reset_end;
+            armed = soc.tx && i > RESET_END;
             continue;
         }
         if (!timer) {

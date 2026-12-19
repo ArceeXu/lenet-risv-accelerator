@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 在全新副本中替换固件和存储器推断方式，保留团队的源文件及旧镜像。
+# 在全新副本中重建固件和参数表，保留仓库中的原始数据和旧镜像。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=${1:-uart}
-mhz=${2:-50}
-if [[ $# -gt 2 || ( $mhz != 25 && $mhz != 50 ) ]]; then
-    echo "Usage: bash gowin_prj/build.sh [uart|full|boot|layers|bench] [25|50]" >&2
+mhz=${2-25}
+if [[ $# -gt 2 || $mhz != 25 ]]; then
+    echo "Usage: bash gowin_prj/build.sh [uart|full|boot|layers|bench] [25]" >&2
     exit 2
 fi
 log=$(mktemp)
 echo "固件构建日志 $log"
-bash sim/run_boot_icb.sh "$mode" "--board-$mhz" --build-only | tee "$log"
+bash sim/run_boot_icb.sh "$mode" --build-only | tee "$log"
 dir=$(sed -n '1s/^构建目录 //p' "$log")
 cd "${dir:?}"
 cd gowin_prj
