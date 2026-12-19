@@ -18,7 +18,7 @@ static int check_register(void)
 #ifndef LENET_BOOT_ONLY
 #include "lenet_inputs.h"
 
-enum { POOL2 = 1, FC1, FC2, FC3 };
+enum { POOL1, POOL2, FC1, FC2, FC3, CONV1, CONV2 };
 enum { START = 1, CLEAR = 2 };
 enum { BUSY = 1, DONE = 2, ERROR = 4, POLL_LIMIT = 100000 };
 
@@ -43,9 +43,14 @@ static int run_layer(unsigned trial, unsigned op, unsigned bank)
     return 0;
 }
 
-#ifdef LENET_BENCH
-#include "bench.h"
+#if defined(LENET_UART) || defined(LENET_BENCH_OPS)
+#include "measure.h"
 #endif
+#if defined(LENET_BENCH)
+#include "bench.h"
+#elif defined(LENET_BENCH_OPS)
+#include "bench_ops.h"
+#else
 static int classify(unsigned trial, const uint8_t *input, unsigned count, unsigned first_op)
 {
     unsigned bank = 0;
@@ -62,8 +67,13 @@ static int classify(unsigned trial, const uint8_t *input, unsigned count, unsign
             if ((uint8_t)LENET_DATA_READ != input[i])
                 return -1;
     }
-    static const unsigned order[] = {5,0,6,1,2,3,4};
-    for (unsigned j = first_op == 5 ? 0 : first_op + 2; j < 7; ++j) {
+    static const unsigned order[] = {CONV1, POOL1, CONV2, POOL2, FC1, FC2, FC3};
+    unsigned first = 0;
+    while (first < 7 && order[first] != first_op)
+        ++first;
+    if (first == 7)
+        return -1;
+    for (unsigned j = first; j < 7; ++j) {
         unsigned op = order[j];
         if (!run_layer(trial, op, bank))
             return -1;
@@ -85,15 +95,17 @@ static int classify(unsigned trial, const uint8_t *input, unsigned count, unsign
     return LENET_STATUS == 0 ? (int)best : -1;
 }
 
+#ifdef LENET_UART
+#include "uart_demo.h"
+#else
 static void run_demo(void)
 {
 #ifdef LENET_FULL
-    int result = classify(0, input_input, sizeof input_input, 5);
+    int result = classify(0, input_input, sizeof input_input, CONV1);
     char msg[] = "FULL=?";
-    if (result >= 0) msg[5] = result + 48;
+    if (result >= 0) msg[5] = result + '0';
     puts(msg);
-    return;
-#endif
+#else
     char single[] = "FC3=?";
     char chain[] = "CHAIN=?";
     int digit = classify(0, relu4_input, sizeof relu4_input, FC3);
@@ -111,7 +123,10 @@ static void run_demo(void)
     }
     chain[6] = '0' + digit;
     puts(chain);
+#endif
 }
+#endif
+#endif
 #endif
 
 int main(void)
@@ -122,8 +137,12 @@ int main(void)
         puts("ICB_PASS");
 #ifndef LENET_BOOT_ONLY
 #ifdef LENET_BENCH
-        int a=measure(0), b=measure(1);
+        int a = measure(0), b = measure(1);
         puts(a && b ? "BENCH_OK" : "FAIL");
+#elif defined(LENET_BENCH_OPS)
+        puts(measure_ops() ? "BENCH_OK" : "FAIL");
+#elif defined(LENET_UART)
+        run_uart();
 #else
         run_demo();
 #endif

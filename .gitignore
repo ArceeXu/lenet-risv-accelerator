@@ -2,24 +2,39 @@
 __pycache__/
 *.py[cod]
 
-# 编译产物
+# 本地构建和调试
 *.o
 *.exe
 /build/
+/lenet-build/
+/gowin_prj/impl/
+/tools/makehex64/dist/
+/tools/makehex64/build/
+/firmware/lenet/Debug/makehex64
+/firmware/lenet/Debug/*.elf
+/firmware/lenet/Debug/*.bin
+/firmware/lenet/Debug/*.map
+/firmware/lenet/Debug/*.siz
+/firmware/lenet/Debug/*.bak
+/firmware/lenet/Debug/lenet_inputs.h
+/firmware/lenet/Debug/bench_tile.h
 
-# 仿真波形与临时文件
+# 保留解压后的 MNIST 数据和各层原始参数
+/data/raw/MNIST/raw/*.gz
+/data/weights/int8/params.mem
+
+# 仿真波形与编译产物
 *.vcd
-results/conv1_sim.txt
+*.fst
+*.fsdb
+*.vvp
+/sim/obj_dir/
+/sim/lenet_ops.out
+/sim/waveout
+/sim/wave.out
+/results/conv1_sim.txt
+
 # 个人开发环境
 .vscode/
 AGENTS.md
 Note.md
-
-# 个人实验目录
-/lenet-build/
-
-# 仿真波形
-*.vcd
-*.fst
-*.fsdb
-/sim/obj_dir/

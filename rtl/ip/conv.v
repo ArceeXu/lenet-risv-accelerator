@@ -35,6 +35,7 @@ module lenet_conv(
     generate for(g=0;g<16;g=g+1) begin: mac
         reg signed [7:0] weights[0:149], w;
         wire signed [15:0] product = w * rd_data;
+        wire signed [31:0] term = {{16{product[15]}},product};
         always @(posedge clk) begin
             if(valid && (state==LOAD || state==FLUSH) && delayed_lane==g) begin
                 weights[delayed_tap] <= weight_data;
@@ -44,10 +45,12 @@ module lenet_conv(
             end
             if(state==READ) w <= weights[tap];
             if(valid && (state==READ || state==LAST) && g<=final_lane)
-                acc[g] <= (delayed_tap==0 ? b[g] : acc[g]) + product;
+                acc[g] <= delayed_tap==0 ? term : acc[g] + term;
         end
     end endgenerate
-    lenet_activation quant(clk,rst_n,state==SEND,acc[lane],m[lane],s[lane],
+    // 累加完毕后再按通道加入偏置，保留原有的写回时序。
+    wire signed [31:0] biased_sum = acc[lane] + b[lane];
+    lenet_activation quant(clk,rst_n,state==SEND,biased_sum,m[lane],s[lane],
                            1'b1,wr_en,wr_data);
 
     always @(posedge clk or negedge rst_n)

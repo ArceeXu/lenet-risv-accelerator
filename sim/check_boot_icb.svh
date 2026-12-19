@@ -56,12 +56,15 @@ initial if ($test$plusargs("check")) begin
             $fatal(1, "UART byte %0d got %h expected %h", pos, rx_byte, expected_uart[pos]);
         if (pos == 14) $display("UART decoded LENET_BOOT_01");
     end
-    if ($test$plusargs("full") && commands==5 && responses==5 && `REG_PORT.status===0) begin
-        $display("PASS: FULL=7"); $finish;
-    end
     if (commands != 5 || responses != 5 || (^mtime_low === 1'bx) || mtime_low == 0)
         $fatal(1, "Check transactions and timer");
-    if ($test$plusargs("layers")) begin
+    if ($test$plusargs("full")) begin
+        if (full_commands != full_responses || image_count != 784 || score_count != 10 ||
+            `REG_PORT.status !== 0)
+            $fatal(1, "Incomplete network transfer");
+        $display("PASS: FULL=7 commands=%0d responses=%0d inputs=%0d scores=%0d",
+                 full_commands, full_responses, image_count, score_count);
+    end else if ($test$plusargs("layers")) begin
         if (layer != 5 || running || timings != 5 || downloads != 104 ||
             uploads != 1108 || requests != replies || `REG_PORT.status !== 0)
             $fatal(1, "Incomplete layer sequence");

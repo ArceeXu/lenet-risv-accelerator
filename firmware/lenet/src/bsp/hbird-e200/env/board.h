@@ -30,7 +30,7 @@
 
 
 #define RTC_FREQ            32768
-#define SYSTEM_CLK_FREQ   50000000UL
+#define SYSTEM_CLK_FREQ   25000000UL
 
 void write_hex(int fd, unsigned long int hex);
 
