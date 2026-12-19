@@ -1,33 +1,87 @@
 #include "Vbench_top.h"
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <string>
+
 static double t;
 double sc_time_stamp() { return t; }
-int main(){
+
+// 50 MHz 下每个串口位占 434 拍。一帧含两字节同步头、784 个像素和两字节校验值。
+constexpr int BIT_CYCLES = 434;
+constexpr int PACKET_BYTES = 788;
+
+int main(int argc, char **argv)
+{
     Vbench_top soc;
-    bool armed=false;
-    int timer=0, bit=0, byte=0;
-    std::string line;
-    // Warm up the slow clock so the reset pulse reaches both clock domains.
-    for(int i=0;i<30000000;i++){
-        soc.rst_n=(i<40000 || i>=56000);
-        soc.clk=0; soc.eval(); t+=10;
-        soc.clk=1; soc.eval(); t+=10;
-        if(!armed){ armed=soc.tx && i>56000; continue; }
-        if(!timer){
-            if(!soc.tx){timer=651; bit=byte=0;}
-        } else if(!--timer){
-            if(bit<8){byte|=soc.tx<<bit++; timer=434;}
-            else {
-                if(!soc.tx) return 2;
-                putchar(byte); fflush(stdout);
-                if(byte==10){
-                    if(line=="BENCH_OK") return 0;
-                    if(line=="FAIL") return 1;
-                    line.clear();
-                } else if(byte!=13) line+=char(byte);
+    std::string packets, line;
+    // 二分频工程由板级逻辑产生启动复位。默认工程继续由测试台按键复位。
+    const bool cold_start = argc > 1 && std::string(argv[argc - 1]) == "--cold-start";
+    if (cold_start) --argc;
+    const bool uart = argc == 2;
+    if (uart) {
+        std::ifstream file(argv[1], std::ios::binary);
+        packets.assign(std::istreambuf_iterator<char>(file), {});
+        if (packets.empty() || packets.size() % PACKET_BYTES) return 4;
+    }
+    size_t sent = 0;
+    int timer = 0, bit = 0, byte = 0, send_cycle = -1;
+    bool armed = false, test_crc = true;
+    const long long limit = 30000000LL + 5000000LL * (packets.size() / PACKET_BYTES);
+    // 冷启动时先等板级计数器完成复位，随后等待 UART 发送脚进入空闲高电平。
+    const int reset_end = cold_start ? 65540 : 56000;
+    for (long long i = 0; i < limit; ++i) {
+        soc.rst_n = cold_start || i < 40000 || i >= 56000;
+        soc.rx = 1;
+        if (send_cycle >= 0) {
+            int symbol = send_cycle / BIT_CYCLES;
+            int offset = symbol / 10;
+            int field = symbol % 10;
+            unsigned char data = packets[sent + offset];
+            if (test_crc && offset == PACKET_BYTES - 1) data ^= 1;
+            if (field == 0) soc.rx = 0;
+            else if (field <= 8) soc.rx = (data >> (field - 1)) & 1;
+            if (++send_cycle == PACKET_BYTES * 10 * BIT_CYCLES) send_cycle = -1;
+        }
+        soc.clk = 0; soc.eval(); t += 10;
+        soc.clk = 1; soc.eval(); t += 10;
+        if (!armed) {
+            armed = soc.tx && i > reset_end;
+            continue;
+        }
+        if (!timer) {
+            if (!soc.tx) { timer = BIT_CYCLES * 3 / 2; bit = byte = 0; }
+        } else if (!--timer) {
+            if (bit < 8) {
+                byte |= soc.tx << bit++;
+                timer = BIT_CYCLES;
+                continue;
             }
+            if (!soc.tx) return 2;
+            if (byte == '\r') continue;
+            putchar(byte);
+            fflush(stdout);
+            if (byte != '\n') {
+                line += char(byte);
+                continue;
+            }
+            if (line == "FAIL" || line == "ICB_FAIL" || line == "trap") return 1;
+            if (!uart && line == "BENCH_OK") return 0;
+            if (uart) {
+                // 先故意发送一个校验错误的包，再连续发送正常图片。
+                if (line == "READY") send_cycle = 0;
+                else if (test_crc && line == "ERR CRC") {
+                    test_crc = false;
+                    send_cycle = 0;
+                } else if (!test_crc && line.find("RESULT ") == 0) {
+                    sent += PACKET_BYTES;
+                    if (sent == packets.size()) return 0;
+                    send_cycle = 0;
+                } else if (line != "LENET_BOOT_01" && line != "ICB_PASS") return 5;
+            }
+            line.clear();
         }
     }
+    fprintf(stderr, "Timeout waiting for UART output\n");
     return 3;
 }

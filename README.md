@@ -1,12 +1,10 @@
-# 课题3 Lenet 手写识别加速器代码说明
+# LeNet 手写数字识别加速器
 
-[卷积变更、代码结构与验证入口](docs/conv_evidence/README.md)
+本工程在 Hummingbird E203 RISC-V 处理器上运行 C 固件，通过片内总线（ICB）控制两层卷积、两层最大池化和三层全连接。目标开发板为 Tang Mega 138K 31002、Device B，输入时钟 50 MHz。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
 
-本项目使用 MNIST 训练 LeNet，将浮点模型转换为 INT8 整数模型，再用 C 复现推理，为后续 E203 SoC 与 Verilog 加速器提供参考。使用的开发板为tang mega 138K。
+**演示入口**　请先看[联合仿真、构建与上板步骤](docs/system_integration.md)。在 Ubuntu 仓库根目录执行 `bash sim/run_boot_icb.sh full`，从内嵌样本 0000 检查七层写回及分类结果。使用 `bash sim/run_boot_icb.sh uart` 可在板级顶层仿真中接收图片并返回十个分数、预测数字和计时。两条命令分别需要 Icarus Verilog 和 Verilator。
 
-已完成模型训练、8 位整数（INT8）量化和电脑端 C 推理复现。E203 片上系统（SoC）已通过片内总线（ICB）控制池化和全连接。在 Icarus Verilog 联合仿真中，处理器从样本 0000 的中间特征开始，分别运行第三层全连接（FC3）和第二次池化（Pool2）到 FC3 的四层连续计算。两次均通过串口输出预测数字 7。[卷积模块](docs/conv_lab.md)已完成两层卷积和整网联合仿真，尚未上板。题目原文见 [03_lenet_acc.pdf](03_lenet_acc.pdf)。
-
-在 Ubuntu 仓库根目录执行 `bash sim/run_boot_icb.sh layers`，可在独立临时目录重建固件，检查串口、寄存器和逐层写回。去掉 `layers` 可单独检查启动和寄存器。通过条件、波形读法和人工智能辅助范围见[固件说明](firmware/lenet/README.md)。
+[验收结果与提交清单](docs/acceptance.md) · [固件与寄存器](firmware/lenet/README.md) · [卷积设计与原始验证记录](docs/conv_evidence/README.md) · [板级工程](gowin_prj/README.md)
 
 ## 1. 当前结果
 
@@ -16,14 +14,17 @@
 | Python INT8，10000 张 | 准确率 98.86%                                 | `results/quantization/quantization_metrics.json` |
 | C 完整网络，10 张     | 每张 8 个 INT8 检查点全部一致                 | `results/c_validation/lenet_int8_10samples.log`  |
 | C 完整网络，10000 张  | 准确率 98.86%，与 Python INT8 预测一致率 100% | `results/c_validation/full_test_metrics.json`    |
+| 138K 实板，前 100 张 | 99 张分类正确，1000 个分数与 C 一致，单张计算 5.37176 ms | [实测日志](results/board_validation/uart_100.log) |
+
+另用 Verilator 直接驱动硬件外设，在同一组 10000 张测试图片上，9886 张分类正确，逐张预测与 Python INT8 全部一致。该测试覆盖片内总线外设和七层运算，不含处理器、串口和实板。命令为 `bash sim/run_evaluate_icb.sh 10000`。
 
 ## 2. 主流程
 
-池化、全连接和激活已用 10 张样本进行算子仿真。另用独立诊断测试台连接权重只读存储器（ROM）与特征图随机存取存储器（RAM），核对了 13340 个输出的写入和读回。两个测试均未使用处理器控制计算。下图展示完整系统的设计目标。
+池化、全连接和激活已用 10 张样本进行算子仿真。另用独立诊断测试台连接权重只读存储器（ROM）与特征图随机存取存储器（RAM），核对了 13340 个输出的写入和读回。两个测试均未使用处理器控制计算。下图展示图像和控制命令的传递路径。
 
 ### E203 与 LeNet 硬件加速器系统架构
 
-E203 通过 ICB 写入图像并启动加速器。网络控制器依次调度两组卷积、ReLU 和池化，再执行三层全连接。FC1 和 FC2 使用 ReLU，FC3 保留有符号分数。E203 读回 10 个分数，取最高分对应的数字，通过 UART0 返回上位机。
+E203 通过 ICB 写入图像并启动加速器。E203 固件依次调度两组卷积、ReLU 和池化，再执行三层全连接。FC1 和 FC2 使用 ReLU，FC3 保留有符号分数。E203 读回 10 个分数，取最高分对应的数字，通过 UART0 返回上位机。
 
 ```mermaid
 flowchart TD
@@ -31,7 +32,7 @@ flowchart TD
     subgraph FPGA["Tang Mega 138K FPGA"]
         B --> C[E203 RISC-V 处理器]
         C --> D[ICB 总线]
-        D --> E[LeNet 硬件加速器]
+        D --> E[LeNet 寄存器和双区特征存储器]
         E --> F[卷积]
         F --> G[激活函数]
         G --> H[池化]
@@ -83,6 +84,7 @@ README.md      使用说明
 
 | 文件或目录                     | 作用与状态                                                                                                |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `rtl/ip/conv.v` | 同一套卷积单元执行两层卷积，写回已量化并激活的结果 |
 | `rtl/ip/activation.v`        | 再量化、饱和与可选 ReLU，已进行算子仿真                                                                   |
 | `rtl/ip/pool.v`              | 2×2 最大池化，已进行算子仿真                                                                             |
 | `rtl/ip/fc.v`                | 全连接计算，已进行算子仿真                                                                                |
@@ -99,7 +101,7 @@ README.md      使用说明
 | `gowin_prj/lenet_31002.sdc`  | 50 MHz 时钟约束                                                                                           |
 | `tang_mega_138K_pins.cst`    | 开发板全引脚参考文件                                                                                      |
 
-池化、全连接、权重和特征存储器已接入系统。板级顶层已通过 Icarus 编译，高云综合、时序和实板运行仍待验证。
+高云构建使用独立副本，原始 50 MHz 系统时钟未通过布线后时序检查，请勿下载。保留 50 MHz 输入、内部二分频的串口版本已通过 25 MHz 时序检查。调整参数存储和卷积偏置加入位置后，E203 在实板上通过了异常帧恢复和连续 100 张图片的测试。详见[实板记录](docs/system_integration.md#实板联调记录)。构建命令为 `bash gowin_prj/build.sh uart 25`。仓库内的历史 `ram.hex` 是旧串口示例，不能用于当前验收。
 
 ### Python
 
@@ -268,6 +270,6 @@ python python/export_c_eval.py
 
 卷积接口限定当前网络规模：输入通道最多 6，输出通道最多 16，空间尺寸最多 28，卷积核为 5。卷积和 FC 的可选 accumulators 指针可用于检查量化前累加值，传 NULL 时不保存整层累加数组。
 
-## 8. 后续工作
+## 8. 课程验收
 
-下一步与卷积模块负责人确认输出位宽、激活和量化接口，再接入卷积、整网调度、串口图片接收和上板计时。保留实验、排错、版本和 AI 使用记录。性能对比使用 RISC-V 上的软件与硬件方案，并采用同一硬件计时基准。
+请分别记录电脑端测试、片内总线外设仿真、处理器联合仿真、布局布线与实板测量。小组还需独立审查原理、性能和波形，保留生成式人工智能的提示词、辅助范围、采纳与验收记录。计时边界、待复核问题和实板采集方法见[系统联调说明](docs/system_integration.md)。

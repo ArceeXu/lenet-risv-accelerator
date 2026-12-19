@@ -1,0 +1,4 @@
+C scores=1000/1000 Python reference=100/100 correct=99/100
+errors(index,label,digit) [(62, 9, 5)]
+compute_ms min=5.37176 mean=5.37176 max=5.37176
+roundtrip_ms min=81.41700 mean=81.90664 max=83.53500

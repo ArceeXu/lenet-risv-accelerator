@@ -18,6 +18,7 @@ module sys_tb_top();
   wire [31:0] mtime_low = `MAIN.u_e203_subsys_clint.u_sirv_clint_top.u_sirv_clint.time_0;
   wire [31:0] cmd_addr = `MAIN.u_e203_subsys_perips.qspi0_icb_cmd_addr;
   `include "check_layers.svh"
+  `include "check_full.svh"
   `include "check_boot_icb.svh"
 
 `ifdef USING_IVERILOG
