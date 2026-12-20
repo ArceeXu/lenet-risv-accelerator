@@ -16,7 +16,7 @@ initial if ($test$plusargs("layers")) begin
     $readmemh("../data/test_vectors/int8/sample_0000/fc3.mem", fc3);
     op_order[0] = 4; op_order[1] = 1; op_order[2] = 2; op_order[3] = 3; op_order[4] = 4;
     lengths[0] = 10; lengths[1] = 256; lengths[2] = 120; lengths[3] = 84; lengths[4] = 10;
-    clocks[0] = 1720; clocks[1] = 2048; clocks[2] = 61920; clocks[3] = 20496; clocks[4] = 1720;
+    clocks[0] = 1720; clocks[1] = 1280; clocks[2] = 61920; clocks[3] = 20496; clocks[4] = 1720;
 end
 
 always @(posedge clk) if ($test$plusargs("layers") && soc_reset_n) begin

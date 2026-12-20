@@ -1,0 +1,34 @@
+2026-12-20  五拍池化验证  9db29c9 工作区
+来源为模块负责人提供的 Ubuntu 终端输出节选。仅含仿真，无实板结果。
+
+[Icarus Verilog / tb_lenet_ops]
+PASS: Pool1 and Pool2 signed edge cases
+PASS: 10 samples x 5 layers
+
+[bash sim/run_bench_ops.sh / sample_0000]
+TIME 0 0 864 26709 4363 40041 4320
+pool1 outputs=864 sw_sum=26709 kernel=4363 total=40041 busy=4320 kernel_ratio=6.122 total_ratio=0.667
+TIME 1 0 256 8477 1316 11914 1280
+pool2 outputs=256 sw_sum=8477 kernel=1316 total=11914 busy=1280 kernel_ratio=6.441 total_ratio=0.712
+fc1 outputs=120 sw_sum=903560 kernel=61960 total=65100 busy=61920 kernel_ratio=14.583 total_ratio=13.880
+fc2 outputs=84 sw_sum=300988 kernel=20534 total=22255 busy=20496 kernel_ratio=14.658 total_ratio=13.525
+fc3 outputs=10 sw_sum=25540 kernel=1756 total=2375 busy=1720 kernel_ratio=14.544 total_ratio=10.754
+PASS: compared 1334 outputs
+
+[bash sim/run_boot_icb.sh full / sample_0000]
+PASS: FULL=7 commands=12053 responses=12053 inputs=784 scores=10
+relu1 PASS launch=2225820ns first_write=2233060ns done_sample=3038300ns busy=20311 writes=3456
+pool1 PASS launch=3040100ns first_write=3040300ns done_sample=3212940ns busy=4320 writes=864
+relu2 PASS launch=3214620ns first_write=3316860ns done_sample=3745900ns busy=13281 writes=1024
+pool2 PASS launch=3747300ns first_write=3747500ns done_sample=3798540ns busy=1280 writes=256
+relu3 PASS launch=3799940ns first_write=3820580ns done_sample=6276780ns busy=61920 writes=120
+relu4 PASS launch=6278300ns first_write=6288060ns done_sample=7098180ns busy=20496 writes=84
+fc3 PASS launch=7099620ns first_write=7106500ns done_sample=7168460ns busy=1720 writes=10
+
+[bash sim/run_boot_icb.sh layers]
+Layer 0 op=4 bank=0->1 writes=10 cycles=1720 start_ns=2044220
+Layer 1 op=1 bank=0->1 writes=256 cycles=1280 start_ns=2941740
+Layer 2 op=2 bank=1->0 writes=120 cycles=61920 start_ns=2994380
+Layer 3 op=3 bank=0->1 writes=84 cycles=20496 start_ns=5472740
+Layer 4 op=4 bank=1->0 writes=10 cycles=1720 start_ns=6294060
+PASS: FC3 and Pool2-FC1-FC2-FC3 UART=7,7 commands=9179 responses=9179

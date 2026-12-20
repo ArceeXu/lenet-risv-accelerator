@@ -6,7 +6,7 @@ module lenet_pool (
     output rd_en, output [11:0] rd_addr, input signed [7:0] rd_data,
     output wr_en, output reg [9:0] wr_addr, output signed [7:0] wr_data
 );
-    localparam IDLE=0, FETCH=1, COMPARE=2;
+    localparam IDLE=0, FETCH=1, WRITEBACK=2;
     reg [1:0] state, tap;
     reg [11:0] base;
     reg [4:0] width;
@@ -17,7 +17,8 @@ module lenet_pool (
     assign busy = state != IDLE;
     assign rd_en = state == FETCH;
     assign rd_addr = base + (tap[1] ? width : 5'd0) + tap[0];
-    assign wr_en = state == COMPARE && tap == 3;
+    assign wr_en = state == WRITEBACK;
+    // 第五拍将第四项与前三项的最大值比较，直接写回。
     assign wr_data = rd_data > maximum ? rd_data : maximum;
 
     always @(posedge clk or negedge rst_n) begin
@@ -39,25 +40,33 @@ module lenet_pool (
                     wr_addr <= 0;
                     state <= FETCH;
                 end
-                FETCH: state <= COMPARE;
-                COMPARE: begin
-                    if (tap == 0 || rd_data > maximum) maximum <= rd_data;
-                    tap <= tap + 1'b1;
-                    state <= FETCH;
-                    if (tap == 3) begin
-                        if (wr_addr == last_index) begin
-                            state <= IDLE;
-                            done <= 1;
+                FETCH: begin
+                    // tap 表示正在请求的项。首拍无有效返回，第二拍用第一项初始化。
+                    if (tap == 1)
+                        maximum <= rd_data;
+                    else if (tap > 1 && rd_data > maximum)
+                        maximum <= rd_data;
+
+                    if (tap == 3)
+                        state <= WRITEBACK;
+                    else
+                        tap <= tap + 1'b1;
+                end
+                WRITEBACK: begin
+                    tap <= 0;
+                    if (wr_addr == last_index) begin
+                        state <= IDLE;
+                        done <= 1;
+                    end else begin
+                        state <= FETCH;
+                        wr_addr <= wr_addr + 1'b1;
+                        // 行末跳过窗口覆盖的第二行。
+                        if (column == width[4:1] - 1'b1) begin
+                            base <= base + width + 12'd2;
+                            column <= 0;
                         end else begin
-                            wr_addr <= wr_addr + 1'b1;
-                            // Skip the second input row after its last window.
-                            if (column == width[4:1] - 1'b1) begin
-                                base <= base + width + 12'd2;
-                                column <= 0;
-                            end else begin
-                                base <= base + 12'd2;
-                                column <= column + 1'b1;
-                            end
+                            base <= base + 12'd2;
+                            column <= column + 1'b1;
                         end
                     end
                 end
