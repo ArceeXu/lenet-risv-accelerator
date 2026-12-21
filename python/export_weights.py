@@ -472,7 +472,7 @@ def save_manifest(
             "All arrays use C-order flattening.",
             "MEM files contain IEEE754 FP32 bit patterns.",
             "MEM files are not INT8 quantized weights.",
-            "INT8 quantization will be handled separately."
+            "Only NPY files are tracked. Run python/export_weights.py to generate TXT, MEM and C header files."
         ],
         "parameters": parameter_infos
     }

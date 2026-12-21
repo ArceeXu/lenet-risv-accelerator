@@ -1,4 +1,4 @@
-"""Export all MNIST test images, labels and existing Python INT8 predictions."""
+"""校验共享的 MNIST 测试集，导出整数预测和文件摘要。"""
 
 import csv
 import gzip
@@ -11,19 +11,19 @@ import struct
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def read_idx(name):
-    directory = ROOT / "data" / "raw" / "MNIST" / "raw"
-    path = directory / name
+def read_idx(path):
     if path.exists():
         return path.read_bytes()
-    compressed = directory / (name + ".gz")
-    with gzip.open(compressed, "rb") as stream:
+    with gzip.open(path.with_suffix(".gz"), "rb") as stream:
         return stream.read()
 
 
 def main():
-    images = read_idx("t10k-images-idx3-ubyte")
-    labels = read_idx("t10k-labels-idx1-ubyte")
+    raw = ROOT / "data" / "raw" / "MNIST" / "raw"
+    image_path = raw / "t10k-images-idx3-ubyte"
+    label_path = raw / "t10k-labels-idx1-ubyte"
+    images = read_idx(image_path)
+    labels = read_idx(label_path)
     if len(images) != 16 + 10000 * 784 or struct.unpack(">IIII", images[:16]) != (2051, 10000, 28, 28):
         raise ValueError("Expected 10000 MNIST test images of size 28x28")
     if len(labels) != 8 + 10000 or struct.unpack(">II", labels[:8]) != (2049, 10000):
@@ -44,22 +44,25 @@ def main():
         predictions.append(prediction)
     output = ROOT / "data" / "c_eval"
     output.mkdir(parents=True, exist_ok=True)
-    artifacts = {
-        "images.idx": images,
-        "labels.idx": labels,
-        "python_int8_predictions.bin": bytes(predictions),
-    }
-    for name, contents in artifacts.items():
-        (output / name).write_bytes(contents)
+    # 校验完成后，才将仅有压缩版本的原始文件解压到共享目录。
+    for path, contents in ((image_path, images), (label_path, labels)):
+        if not path.exists():
+            path.write_bytes(contents)
+    prediction_path = output / "python_int8_predictions.bin"
+    prediction_path.write_bytes(predictions)
+    artifacts = (image_path, label_path, prediction_path)
     manifest = {
         "samples": 10000,
-        "python_prediction_source": str(report.relative_to(ROOT)),
+        "python_prediction_source": report.relative_to(ROOT).as_posix(),
         "python_report_sha256": hashlib.sha256(report.read_bytes()).hexdigest(),
-        "files_sha256": {name: hashlib.sha256(contents).hexdigest() for name, contents in artifacts.items()},
+        "files_sha256": {
+            path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in artifacts
+        },
         "note": "Predictions reuse the existing Python INT8 evaluation; no inference is rerun.",
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"Exported 10000 images, labels and Python INT8 predictions to {output}")
+    print(f"Verified MNIST and exported 10000 Python INT8 predictions to {output}")
 
 
 if __name__ == "__main__":

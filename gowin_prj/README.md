@@ -43,6 +43,8 @@ bash gowin_prj/build.sh
 
 报告仍有 PR1014 警告，输入时钟 `sys_clk_d` 使用通用布线。工具未给出输入时钟域的最高频率，表中频率仅对应 `soc_clk`。本次实板结果见[联调记录](../docs/system_integration.md#实板联调记录)。编译时序通过无法代替实板验收。不要把处理器主频按 50 MHz 换算。
 
+五拍池化整网和独立 ReLU 诊断版的布局选项、时序和下载状态见[新版上板记录](../docs/relu_benchmark.md#2026-12-20-上板记录)。
+
 ## 查看构建副本
 
 在脚本给出的构建目录内进入 `gowin_prj/`，打开 `lenet_31002.gprj`，顶层为 `lenet_31002`。仅加载同名 CST 和 SDC。根目录的 `tang_mega_138K_pins.cst` 保留作查表用，其中默认启用的 V14 适用于 31004 及以后版本，不能与板级 CST 一起加载。

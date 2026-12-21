@@ -28,7 +28,8 @@ cp -R rtl "$work/"
 mkdir -p "$work/gowin_prj"
 cp gowin_prj/{lenet_31002.gprj,lenet_31002.cst,lenet_31002.sdc,build.tcl,pack_params.py,check_timing.py} "$work/gowin_prj/"
 if [[ $mode == uart && $build_only == 0 ]]; then
-    cp -R data/c_eval "$work/data/"
+    cp --parents data/raw/MNIST/raw/t10k-{images-idx3,labels-idx1}-ubyte \
+        data/c_eval/python_int8_predictions.bin "$work/"
     cp --parents data/test_vectors/int8/sample_0001/fc3.mem "$work/"
 fi
 cp sim/{sys_tb_top.sv,check_boot_icb.svh,check_full.svh,check_layers.svh,sim_sys_tb.sh} "$work/sim/"

@@ -19,8 +19,8 @@ static int at_end(FILE *stream)
 
 int main(void)
 {
-    FILE *images = fopen("data/c_eval/images.idx", "rb");
-    FILE *labels = fopen("data/c_eval/labels.idx", "rb");
+    FILE *images = fopen("data/raw/MNIST/raw/t10k-images-idx3-ubyte", "rb");
+    FILE *labels = fopen("data/raw/MNIST/raw/t10k-labels-idx1-ubyte", "rb");
     FILE *reference = fopen("data/c_eval/python_int8_predictions.bin", "rb");
     FILE *report = NULL;
     FILE *metrics = NULL;
@@ -28,7 +28,7 @@ int main(void)
     uint32_t image_magic, label_magic, count, label_count, height, width;
     static lenet_workspace workspace;
     if (!images || !labels || !reference) {
-        fprintf(stderr, "Cannot open evaluation data; run python/export_c_eval.py first.\n");
+        fprintf(stderr, "Check data/raw/MNIST/raw and run python/export_c_eval.py.\n");
         goto cleanup;
     }
     if (read_u32(images, &image_magic) || read_u32(images, &count) ||

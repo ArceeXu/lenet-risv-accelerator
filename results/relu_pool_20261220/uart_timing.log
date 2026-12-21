@@ -1,0 +1,14 @@
+WARN  (PR1014) : Generic routing resource will be used to clock signal 'sys_clk_d' by the specified constraint. And then it may lead to the excessive delay or skew
+c0661e403aa3b9e8a48674967f7b936a5a1ceed845c5968fbe2d3fc1137638dc  lenet_31002.fs
+<Part Number>: GW5AST-LV138PG484AC1/I0
+<Device>: GW5AST-138
+<Device Version>: B
+<Numbers of Setup Violated Endpoints>:0
+<Numbers of Hold Violated Endpoints>:0
+  1     soc_clk      25.000(MHz)   25.435(MHz)     32      TOP
+Setup slack (ns) 0.684
+Hold slack (ns) 0.210
+sys_clk V22/4
+sys_rst_n AA13/5
+rxp Y14/5
+txp U15/5

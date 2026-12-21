@@ -8,7 +8,7 @@ int main(void)
     uint8_t pixels[784];
     int8_t input[784], scores[10];
     int prediction;
-    FILE *images = fopen("data/c_eval/images.idx", "rb");
+    FILE *images = fopen("data/raw/MNIST/raw/t10k-images-idx3-ubyte", "rb");
     if (!images || fseek(images, 16, SEEK_SET))
         return 1;
     for (int i = 0; i < 100; i++) {

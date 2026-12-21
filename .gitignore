@@ -23,6 +23,15 @@ __pycache__/
 /data/raw/MNIST/raw/*.gz
 /data/weights/int8/params.mem
 
+# 旧版导出的 MNIST 副本，当前程序共用原始测试集
+/data/c_eval/images.idx
+/data/c_eval/labels.idx
+
+# 已废弃的仿真输入、打包配置和示例工程
+/sim/input.txt
+/tools/makehex64/makehex64.spec
+/firmware/lenet/CMakeLists.txt
+
 # 仿真波形与编译产物
 *.vcd
 *.fst
@@ -37,3 +46,14 @@ __pycache__/
 # 个人开发环境
 .vscode/
 Note.md
+
+# 可重新生成的浮点参考数据和早期实验输出
+/data/test_vectors/fp32_intermediates/
+/data/test_vectors/sample_[0-9][0-9][0-9][0-9]/
+/data/test_vectors/int8/sample_*/*_fp32.npy
+/data/weights/fp32/c/
+/data/weights/fp32/mem/
+/data/weights/fp32/txt/
+/results/conv_reference/intermediates/
+/results/conv_validation/
+/archive/conv1/vectors/
