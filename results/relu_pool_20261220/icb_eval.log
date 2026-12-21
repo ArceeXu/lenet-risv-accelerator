@@ -1,0 +1,13 @@
+ICB matched=10 correct=10 accuracy=100.00%
+ICB matched=100 correct=99 accuracy=99.00%
+ICB matched=1000 correct=986 accuracy=98.60%
+ICB matched=2000 correct=1966 accuracy=98.30%
+ICB matched=3000 correct=2944 accuracy=98.13%
+ICB matched=4000 correct=3923 accuracy=98.08%
+ICB matched=5000 correct=4912 accuracy=98.24%
+ICB matched=6000 correct=5907 accuracy=98.45%
+ICB matched=7000 correct=6898 accuracy=98.54%
+ICB matched=8000 correct=7898 accuracy=98.72%
+ICB matched=9000 correct=8896 accuracy=98.84%
+ICB matched=10000 correct=9886 accuracy=98.86%
+PASS: ICB predictions

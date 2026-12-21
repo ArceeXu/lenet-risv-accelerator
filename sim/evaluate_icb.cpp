@@ -67,8 +67,8 @@ int main(int argc, char **argv)
 {
     const int count = argc == 2 ? std::stoi(argv[1]) : 10000;
     if (count < 1 || count > 10000) return 2;
-    std::ifstream images("../data/c_eval/images.idx", std::ios::binary);
-    std::ifstream labels("../data/c_eval/labels.idx", std::ios::binary);
+    std::ifstream images("../data/raw/MNIST/raw/t10k-images-idx3-ubyte", std::ios::binary);
+    std::ifstream labels("../data/raw/MNIST/raw/t10k-labels-idx1-ubyte", std::ios::binary);
     std::ifstream reference("../data/c_eval/python_int8_predictions.bin", std::ios::binary);
     images.seekg(16);
     labels.seekg(8);

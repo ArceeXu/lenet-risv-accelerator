@@ -1,0 +1,13 @@
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz
+index 0:
+	idcode 0x1081b
+	manufacturer Gowin
+	family GW5AST
+	model  GW5AST-138
+	irlength 8
+write to ram
+Done
+DONE
+Load SRAM: [==================================================] 100.00%
+Done
+DONE

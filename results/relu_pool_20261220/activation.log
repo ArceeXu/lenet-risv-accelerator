@@ -1,0 +1,2 @@
+VCD info: dumpfile relu.vcd opened for output.
+PASS ReLU outputs=1024 cycles=1026

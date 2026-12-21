@@ -16,7 +16,10 @@ int main(int argc, char **argv)
     Vbench_top soc;
     std::string packets, line;
     if (argc > 2) return 4;
-    const bool uart = argc == 2;
+    const bool relu = argc == 2 && std::string(argv[1]) == "--relu";
+    const bool uart = argc == 2 && !relu;
+    const int frame_bytes = relu ? 1 : PACKET_BYTES;
+    int relu_runs = 0;
     if (uart) {
         std::ifstream file(argv[1], std::ios::binary);
         packets.assign(std::istreambuf_iterator<char>(file), {});
@@ -35,11 +38,11 @@ int main(int argc, char **argv)
             int symbol = send_cycle / BIT_CYCLES;
             int offset = symbol / 10;
             int field = symbol % 10;
-            unsigned char data = packets[sent + offset];
+            unsigned char data = relu ? 'R' : packets[sent + offset];
             if (test_crc && offset == PACKET_BYTES - 1) data ^= 1;
             if (field == 0) soc.rx = 0;
             else if (field <= 8) soc.rx = (data >> (field - 1)) & 1;
-            if (++send_cycle == PACKET_BYTES * 10 * BIT_CYCLES) send_cycle = -1;
+            if (++send_cycle == frame_bytes * 10 * BIT_CYCLES) send_cycle = -1;
         }
         soc.clk = 0; soc.eval(); t += 10;
         soc.clk = 1; soc.eval(); t += 10;
@@ -64,7 +67,11 @@ int main(int argc, char **argv)
                 continue;
             }
             if (line == "FAIL" || line == "ICB_FAIL" || line == "trap") return 1;
-            if (!uart && line == "BENCH_OK") return 0;
+            if (!uart && line == "BENCH_OK") {
+                // 独立激活固件上电自测一次，再按实板协议逐轮发送五次请求。
+                if (!relu || ++relu_runs == 6) return 0;
+                send_cycle = 0;
+            }
             if (uart) {
                 // 先故意发送一个校验错误的包，再连续发送正常图片。
                 if (line == "READY") send_cycle = 0;

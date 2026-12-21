@@ -19,10 +19,10 @@ def frame(image):
 
 
 def samples(start, count):
-    root = DATA / "c_eval"
-    with (root / "images.idx").open("rb") as images:
-        labels = (root / "labels.idx").read_bytes()
-        predictions = (root / "python_int8_predictions.bin").read_bytes()
+    root = DATA / "raw/MNIST/raw"
+    with (root / "t10k-images-idx3-ubyte").open("rb") as images:
+        labels = (root / "t10k-labels-idx1-ubyte").read_bytes()
+        predictions = (DATA / "c_eval/python_int8_predictions.bin").read_bytes()
         if (images.read(16) != struct.pack(">4I", 2051, 10000, 28, 28)
                 or labels[:8] != struct.pack(">2I", 2049, 10000)
                 or len(labels) != 10008 or len(predictions) != 10000):

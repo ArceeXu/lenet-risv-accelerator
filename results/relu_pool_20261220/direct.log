@@ -1,0 +1,11 @@
+reset 0
+baud 115200 status 0
+written 3
+read 0
+read 0
+read 0
+baud 460800 status 0
+written 3
+read 0
+read 0
+read 0

@@ -1,0 +1,58 @@
+2026-12-20 SIPEED USB Debugger if01  /dev/ttyUSB1  USB 002:016
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz
+index 0:
+	idcode 0x1081b
+	manufacturer Gowin
+	family GW5AST
+	model  GW5AST-138
+	irlength 8
+ReLU / network / calibration / ReLU capture / network capture
+diag_load
+Load SRAM: [==================================================] 100.00%
+DONE
+prod_load
+Load SRAM: [==================================================] 100.00%
+DONE
+link_load
+Load SRAM: [==================================================] 100.00%
+DONE
+diag_capture_load
+Load SRAM: [==================================================] 100.00%
+DONE
+prod_capture_load
+Load SRAM: [==================================================] 100.00%
+DONE
+Network probe
+2026-12-20T19:59:37.083897 /dev/serial/by-id/usb-SIPEED_USB_Debugger_2023112818-if01-port0
+30 650.99 b''
+Calibration RX by baud rate
+460800 b''
+115200 b''
+230400 b''
+57600 b''
+921600 b''
+460800 b''
+Calibration RX via libftdi
+reset mode 0
+flow 0
+baud 460800 status 0
+latency status 0
+latency read 0 2
+rx 0 0
+rx 1 0
+rx 2 0
+rx 3 0
+baud 115200 status 0
+latency status 0
+latency read 0 2
+rx 0 0
+rx 1 0
+rx 2 0
+rx 3 0
+Serial capture bytes and accepted result rows
+0 diag_capture.bin
+0 prod_capture.bin
+0 total
+0 relu_board.log
+0 board.log
+0 total
