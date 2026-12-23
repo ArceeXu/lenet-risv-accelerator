@@ -1,0 +1,280 @@
+% 使用 XeLaTeX 或 LuaLaTeX 编译；请在 report 目录下执行。
+\documentclass[oneside,fullwidthstop=false,fontset=fandol,times=false,minted=false]{tongjithesis}
+\usepackage{url}
+\usetikzlibrary{shapes.geometric}
+
+% 请根据实际课程和小组信息填写封面。
+\tongjisetup{
+  report-type = {课程设计报告},
+  title       = {基于 RISC-V 的 LeNet 手写数字识别硬件加速器设计报告},
+  school      = {国豪书院},
+  major       = {人工智能},
+  course      = {智能芯片与系统实践},
+  student-id  = {2453779、2453206、2454184},
+  author      = {徐韵曦、王悦意、李芊凝},
+  instructor  = {蒋磊},
+  date        = {2026年12月23日},
+  logo-path   = {figures/tongji.pdf},
+}
+
+\begin{document}
+\MakeCover
+\clearpage
+\pagestyle{firststyle}
+\MakeAbstract{
+本设计在 Hummingbird E203 处理器片内总线上集成 LeNet 推理加速器，使用 INT8 权重和激活值完成 MNIST 手写数字识别。系统由电脑发送图像，处理器通过 ICB 总线调度卷积、池化和全连接算子，最终经串口返回预测类别、分类分数及计算周期。已有记录显示，25 MHz 实板测试中前 100 张图像正确识别 99 张，单张计算时间为 5.23756 ms，串口往返平均时间为 87.60324 ms。外设仿真覆盖完整测试集，准确率为 98.86\%。报告依据仓库源码、实验日志和课程任务书整理，待小组补充实际波形、分工及人工验收记录。
+}{RISC-V；E203；LeNet；INT8 量化；硬件加速}
+\clearpage
+\tableofcontents
+\cleardoublepage
+\pagestyle{mainstyle}
+\section{设计任务与总体方案}
+课程要求在 RISC-V 微控制器 SoC 上设计 LeNet 加速器，完成图像串口输入、卷积与全连接硬件计算、周期测量及结果输出，并以 C 软件实现为基准进行性能对比。系统部署于 Tang Mega 138K Dock 31002，器件版本为 B。50 MHz 输入时钟经处理后，处理器和加速器运行于 25 MHz。
+系统处理流程为：电脑读取 MNIST 图像并发送 784 字节像素，E203 校验并写入特征存储器，按顺序启动七层计算，读取十个类别分数并求最大值，最后通过串口返回结果。特征存储器采用双缓冲，层与层之间交替读写，避免由处理器复制中间结果。
+\section{网络结构与数据表示}
+\subsection{LeNet 网络结构}
+模型包含两层卷积、两层最大池化和三层全连接。卷积及前两层全连接融合 ReLU，最后一层保留有符号分数。
+网络以 $28\times28$ 的单通道图像为输入，先通过卷积提取局部特征，再通过最大池化降低特征图尺寸；经过两组卷积和池化后，将特征图展开并输入全连接层，得到十个数字类别的输出分数。各层结构如下。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+层 & 输入 & 运算 & 输出\\
+\midrule
+Conv1 & $1\times28\times28$ & $5\times5$ 卷积、ReLU & $6\times24\times24$\\
+Pool1 & $6\times24\times24$ & $2\times2$ 最大池化 & $6\times12\times12$\\
+Conv2 & $6\times12\times12$ & $5\times5$ 卷积、ReLU & $16\times8\times8$\\
+Pool2 & $16\times8\times8$ & $2\times2$ 最大池化 & $16\times4\times4$\\
+FC1 & 256 & 全连接、ReLU & 120\\
+FC2 & 120 & 全连接、ReLU & 84\\
+FC3 & 84 & 全连接 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+池化步长为 2，每个输出取对应窗口的最大值。全连接计算 $a_j=b_j+\sum_i x_iw_{j,i}$。最终类别为十个输出分数中最大值的下标。
+
+\subsection{卷积运算}
+卷积层通过卷积核在输入特征图上滑动，对局部区域进行加权求和，从而提取图像特征。每个输出通道具有相应的卷积核和偏置；对于多通道输入，需要累加所有输入通道的计算结果。
+卷积计算公式为
+\[
+a_{o,r,c}=b_o+\sum_i\sum_{u=0}^{4}\sum_{v=0}^{4}x_{i,r+u,c+v}w_{o,i,u,v}.
+\]
+其中，$x$ 为输入特征图，$w$ 为卷积核权重，$b_o$ 为输出通道 $o$ 的偏置，$a_{o,r,c}$ 为该通道在位置 $(r,c)$ 的累加结果。本设计的卷积核大小为 $5\times5$，卷积步长为 1，不补零；累加结果经量化和 ReLU 处理后形成输出特征图。
+
+\subsection{量化与数据表示}
+为降低存储和计算开销，本设计将浮点模型转换为整数推理模型，使用低位宽整数表示权重和激活值，并在累加后转换到下一层所需的数据范围。
+权重使用对称 INT8 量化并按输出通道设置比例，激活按张量设置比例，偏置使用 INT32。累加结果通过乘数和移位进行重新量化，舍入后限幅。仓库的电脑端全测试集结果中，FP32 准确率为 98.91\%，INT8 为 98.86\%，下降 0.05 个百分点。
+\section{系统接口与硬件设计}
+\subsection{ICB 寄存器接口}
+外设基址为 \texttt{0x10014000}，寄存器按 32 位对齐。处理器配置运算类型和输入区后启动，轮询状态直至完成。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+偏移 & 名称 & 用途\\
+\midrule
+\texttt{0x00} & CONTROL & 写 1 启动，写 2 清状态\\
+\texttt{0x08} & STATUS & 忙碌、完成和错误状态\\
+\texttt{0x0C} & OP & 选择算子\\
+\texttt{0x10} & BANK & 选择输入缓冲区\\
+\texttt{0x14} & DATA\_ADDR & 特征元素地址\\
+\texttt{0x18} & DATA\_WRITE & 写入特征\\
+\texttt{0x1C} & DATA\_READ & 读取特征\\
+\texttt{0x20} & CYCLES & 算子忙碌周期\\
+\bottomrule
+\end{tabular}
+\end{center}
+完整网络操作码顺序为 $5\rightarrow0\rightarrow6\rightarrow1\rightarrow2\rightarrow3\rightarrow4$。两块特征存储区分别容纳 3456 个字节，支持最大中间特征图。权重 ROM 按层存放权重及量化参数。FC1 的权重数为 $256\times120=30720$，15 位地址足以覆盖。
+\subsection{卷积模块}
+卷积模块预先缓存权重，每拍读取一个输入值并广播至多个输出通道的乘加单元。Conv1 每个输出位置累加 25 项，Conv2 每个输出位置累加 150 项。累加后加偏置，送入重新量化及激活流水线，按通道和空间位置写回。同步存储器存在读延迟，控制逻辑须对齐地址、权重和有效信号。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=4mm,
+    block/.style={draw, rounded corners=2pt, align=center, minimum width=5.4cm, minimum height=7mm},
+    decision/.style={draw, diamond, aspect=3, inner sep=1pt, align=center},
+    flow/.style={->, >=stealth, semithick}
+]
+\node[block] (start) {启动卷积};
+\node[block, below=of start] (load) {缓存权重与参数};
+\node[block, below=of load] (init) {选择输出位置};
+\node[block, below=of init] (read) {读取输入特征};
+\node[block, below=of read] (mac) {多通道并行乘加};
+\node[decision, below=of mac] (terms) {窗口计算完成？};
+\node[block, below=of terms] (quant) {加偏置、量化、激活并写回};
+\node[decision, below=of quant] (last) {全部位置完成？};
+\node[block, below=of last] (done) {输出 done};
+\draw[flow] (start) -- (load);
+\draw[flow] (load) -- (init);
+\draw[flow] (init) -- (read);
+\draw[flow] (read) -- (mac);
+\draw[flow] (mac) -- (terms);
+\draw[flow] (terms) -- node[right] {是} (quant);
+\draw[flow] (quant) -- (last);
+\draw[flow] (last) -- node[right] {是} (done);
+\draw[flow] (terms.east) -- ++(1,0) node[right] {否} |- (read.east);
+\draw[flow] (last.west) -- ++(-1.3,0) node[left, align=center] {否：更新\\输出位置} |- (init.west);
+\end{tikzpicture}
+\caption{卷积模块硬件处理流程}
+\label{fig:conv_flow}
+\end{figure}
+对一个输出位置，卷积核需要依次处理该位置对应窗口中的全部输入：Conv1 有 $5\times5=25$ 个输入值，Conv2 有 $6\times5\times5=150$ 个输入值。每个输入值分别与各输出通道对应的权重相乘并累加。读取与乘加通过有效信号及延迟后的索引对齐；累加完成后，各通道依次经过共用的量化和激活流水线并写回。
+\subsection{池化模块}
+池化使用 $2\times2$ 最大值，输出数据按通道、行、列排列。一开始采用串行读取输入并进行比较，四个值交替处理，每个窗口需要 8 拍，如图\ref{fig:pool_old} 所示，经测试该层速度没有达到要求。优化后采用并行数据处理，连续发出四次读请求，利用同步 RAM 的一拍读延迟，将新数据的读取与前一数据的比较重叠，第 5 拍比较第四个值并写回，每个窗口缩短至 5 拍。
+
+两个版本的硬件忙碌周期分别为：Pool1 从 $864\times8=6912$ 拍降至 $864\times5=4320$ 拍，Pool2 从 $256\times8=2048$ 拍降至 $256\times5=1280$ 拍，均减少 37.5\%。这些数值统计硬件忙碌周期，不包含单层测试中的处理器数据搬运等开销。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=5mm,
+    block/.style={draw, rounded corners=2pt, align=center, minimum width=4.7cm, minimum height=7mm},
+    decision/.style={draw, diamond, aspect=3, inner sep=1pt, align=center},
+    flow/.style={->, >=stealth, semithick}
+]
+\node[block] (start) {启动池化，初始化地址};
+\node[block, below=of start] (read) {读取一个窗口数据};
+\node[block, below=of read] (cmp) {比较并更新最大值};
+\node[decision, below=of cmp] (four) {四个值都已处理？};
+\node[block, below=of four] (write) {写回最大值};
+\node[decision, below=of write] (last) {全部窗口完成？};
+\node[block, below=of last] (done) {输出 done};
+\draw[flow] (start) -- (read);
+\draw[flow] (read) -- (cmp);
+\draw[flow] (cmp) -- (four);
+\draw[flow] (four) -- node[right] {是} (write);
+\draw[flow] (four.east) -- ++(1.0,0) node[right] {否} |- (read.east);
+\draw[flow] (write) -- (last);
+\draw[flow] (last) -- node[right] {是} (done);
+\draw[flow] (last.west) -- ++(-1.2,0) node[left, align=center] {否：更新\\窗口地址} |- (read.west);
+\end{tikzpicture}
+\caption{优化前的池化控制流程（每窗口 8 拍）}
+\label{fig:pool_old}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=5mm,
+    block/.style={draw, rounded corners=2pt, align=center, minimum width=4cm, minimum height=7mm},
+    decision/.style={draw, diamond, aspect=3, inner sep=1pt, align=center},
+    flow/.style={->, >=stealth, semithick}
+]
+\node[block] (start) at (0,0) {启动并初始化窗口地址};
+\node[block] (r1) at (-2.55,-1.8) {第 1 拍：请求 $x_1$};
+\node[block] (c1) at (2.55,-1.8) {第 1 拍：等待数据};
+\node[block] (r2) at (-2.55,-2.8) {第 2 拍：请求 $x_2$};
+\node[block] (c2) at (2.55,-2.8) {第 2 拍：最大值 $\gets x_1$};
+\node[block] (r3) at (-2.55,-3.8) {第 3 拍：请求 $x_3$};
+\node[block] (c3) at (2.55,-3.8) {第 3 拍：比较 $x_2$};
+\node[block] (r4) at (-2.55,-4.8) {第 4 拍：请求 $x_4$};
+\node[block] (c4) at (2.55,-4.8) {第 4 拍：比较 $x_3$};
+\node[block] (write) at (0,-6.0) {第 5 拍：比较 $x_4$ 并写回最大值};
+\node[decision] (last) at (0,-7.2) {全部窗口完成？};
+\node[block] (done) at (0,-9.0) {输出 done};
+\draw[flow] (start.south) -- (0,-0.5) -| (r1.north);
+\draw[flow] (start.south) -- (0,-0.5) -| (c1.north);
+\draw[flow] (r1) -- (r2);
+\draw[flow] (r2) -- (r3);
+\draw[flow] (r3) -- (r4);
+\draw[flow] (c1) -- (c2);
+\draw[flow] (c2) -- (c3);
+\draw[flow] (c3) -- (c4);
+\draw[flow] (r4.south) -- ++(0,-0.35) -| (write.north);
+\draw[flow] (c4.south) -- ++(0,-0.35) -| (write.north);
+\draw[flow] (write) -- (last);
+\draw[flow] (last) -- node[right] {是} (done);
+\draw[flow] (last.west) -- ++(-4.2,0) node[left, align=center] {否：更新\\窗口地址} |- (r1.west);
+\end{tikzpicture}
+\caption{优化后的池化流水流程（每窗口 5 拍）}
+\label{fig:pool_flow}
+\end{figure}
+图中 $x_1$ 至 $x_4$ 表示同一窗口的四个输入。左右两列同一行表示同一拍内重叠进行的操作：一边请求新数据，一边处理上一拍返回的数据。四个值仍按返回顺序逐次比较，并非四路比较器同时求最大值。
+\subsection{全连接与激活模块}
+\subsubsection{全连接模块}
+全连接层将上一层的每个输入特征与当前神经元对应的权重相乘，并与偏置相加。对第 $j$ 个输出神经元，其整数累加结果为
+\[
+a_j=b_j+\sum_{i=0}^{N-1}x_iw_{j,i},
+\]
+其中，$x_i$ 为输入特征，$w_{j,i}$ 为对应权重，$b_j$ 为偏置，$N$ 为输入特征数。本设计复用同一套全连接计算逻辑，依据层号配置输入特征数、输出神经元数和激活方式：FC1 为 $256\rightarrow120$，FC2 为 $120\rightarrow84$，FC3 为 $84\rightarrow10$。
+
+模块启动后，先初始化神经元编号和读地址，再依次读取该神经元所需的特征与权重。由于存储器具有一拍读延迟，控制逻辑在读取状态发出请求，在乘加状态使用返回的数据；第一项乘积与偏置相加，后续乘积继续累加。当前神经元的输入处理完成后，累加值送入激活模块，等待输出有效后写回，再转入下一个神经元。最后一个结果写回时，模块输出完成信号。
+
+\subsubsection{量化与激活模块}
+量化与激活模块将 32 位整数累加结果转换为下一层使用的 8 位整数，采用三级寄存流水处理。第一级将累加值与量化乘数相乘，并保存移位量及 ReLU 控制信号；第二级对乘积取幅值，加入舍入量并右移，同时记录符号；第三级根据符号和 ReLU 配置输出结果，并将幅值限制在实现支持的范围内。
+
+流水线使用有效信号逐级传递，输出有效时表示对应的量化和激活结果可写回。FC1 和 FC2 启用 ReLU，将负值置零；FC3 关闭 ReLU，保留有符号的类别分数，供处理器比较并选择预测类别。卷积模块也使用相同的量化与激活模块，但数据送入和写回由卷积控制逻辑管理。
+\subsection{板级引脚约束}
+系统采用 Tang Mega 138K 31002 开发板，Device B。板级工程约束文件为 \texttt{gowin\_prj/lenet\_31002.cst}，其中时钟和复位引脚用于整个系统，串口引脚用于电脑与开发板之间的数据传输，具体分配如表\ref{tab:board_pins}所示。板载 50 MHz 时钟经分频后，为处理器和加速器提供 25 MHz 工作时钟。
+\begin{table}[htbp]
+\centering
+\caption{板级工程引脚约束}
+\label{tab:board_pins}
+\begin{tabular}{llll}
+\toprule
+端口 & 管脚 & 用途 & 电平标准\\
+\midrule
+\texttt{sys\_clk} & V22 & 50 MHz 输入时钟 & LVCMOS33\\
+\texttt{sys\_rst\_n} & AA13 & 低有效复位 & LVCMOS33\\
+\texttt{rxp} & Y14 & GPIO16，UART0 接收 & LVCMOS33\\
+\texttt{txp} & U15 & GPIO17，UART0 发送 & LVCMOS33\\
+\bottomrule
+\end{tabular}
+\end{table}
+这些约束属于板级硬件接口配置；其中 \texttt{rxp} 和 \texttt{txp} 与串口流程直接相关。卷积、池化、全连接等算子通过片内接口连接，无需单独分配板级引脚。
+
+\section{软件控制与串口通信}
+系统的软件控制分为电脑侧图像发送、板端接收与推理调度、结果返回三个环节。电脑与开发板通过 UART0 交换图像和识别结果，E203 则通过 ICB 寄存器控制片内加速器。
+
+\subsection{图像预处理与串口发送}
+电脑侧读取 $28\times28$ 灰度图像，将像素值 $p$ 按 $(127p+127)\mathbin{//}255$ 转换到整数范围 0 至 127。发送帧由两字节帧头、784 字节像素和两字节校验码组成。校验码针对像素数据计算，用于检查传输过程中是否发生错误。
+
+\subsection{板端接收与推理调度}
+板端初始化完成后发送 \texttt{READY}，随后等待图像帧。固件搜索帧头并接收像素与校验码，检查接收超时、校验结果和像素取值范围；数据有误时返回相应错误信息，重新等待下一帧。
+
+收到有效图像后，E203 将输入写入特征缓冲区，通过 ICB 寄存器依次启动 Conv1、Pool1、Conv2、Pool2、FC1、FC2 和 FC3。每层运行时，固件配置操作码和输入存储区，轮询状态直至完成；层与层之间切换读写缓冲区，使前一层输出成为下一层输入。所有层完成后，处理器读回十个有符号分数，并选择分数最大的类别。
+
+\subsection{结果返回与时间统计}
+推理成功后，板端通过串口返回预测类别、执行周期数和十个类别分数；推理过程中若出现错误，则返回错误信息。固件使用 \texttt{mcycle} 计数，统计范围包括将输入写入外设、七层调度、结果读回和分类，不包含串口接收图像及发送结果的时间。单层硬件忙碌周期与此统计范围不同，性能比较时应分别说明。
+\section{验证方案与结果}
+\subsection{功能验证}
+电脑端 C 参考实现对 10 张图像的 8 个检查点进行逐层比较，已有日志记录全部通过。算子仿真记录显示 10 张图像的 5 层计算及两组有符号边界用例通过。五拍池化版本的整网仿真对样本 0000 的七层写回逐项核对，输出类别 7。外设仿真直接驱动 ICB，不经过 E203 和串口，在 10000 张图像上与 Python INT8 预测全部一致，真实标签正确 9886 张。
+\subsection{关键波形}
+课程要求提供 IP 仿真波形。仓库当前留有日志和波形生成方法，报告提交前应补充实际截图，并由组员核验。
+\begin{enumerate}
+\item 卷积波形应展示 \texttt{start}、读地址、乘加、\texttt{wr\_en}、写地址及 \texttt{done}，核对 Conv1 的 3456 次写回和 Conv2 的 1024 次写回。
+\item 池化波形应展示四次读取、同步返回、最大值比较和第五拍写回，核对 Pool1 的 864 次及 Pool2 的 256 次写回。
+\item 全连接波形应展示读取、累加、量化及写回过程，核对 FC1、FC2、FC3 分别写回 120、84、10 项。
+\item 系统波形应展示 ICB 命令与响应、七次启动、双缓冲区切换及十个分数读回。样本 0000 的分数为 $-29,-4,-8,2,-9,-45,-96,48,-21,-9$。
+\end{enumerate}
+\noindent 波形截图及说明：\underline{\hspace{10cm}}
+\subsection{实板验证}
+2026 年 12 月 20 日五拍池化版本实板记录中，前 100 张图像有 99 张与真实标签一致，100 个预测与 Python INT8 一致，1000 个分数与 C 参考一致。第 62 张真实类别为 9，预测为 5。异常帧测试覆盖截断、错误校验及非法像素，随后正常图像返回 7。
+计算从接收与校验结束计至分类完成，共 130939 周期，按 25 MHz 计算为 5.23756 ms。包含串口往返时平均 87.60324 ms，最大 99.738 ms，100 张的串行往返约 8.76 s。单张低于 1 s，若按 100 张总耗时不超过 1 s 解释，则现有串行实测未达到。课程正文与评分表的表述不同，最终判定需按教师验收口径。
+\section{性能对比与分析}
+以下周期来自 E203 仿真，使用相同层输入及硬件周期计数器。启动到返回包括启动、等待和返回，含传输还计入输入写入和输出读取。全连接软件受存储容量限制按输出分块计时，软件周期取各块之和，硬件取各次整层测量最大值，换镜像时间不计入。此表不能作为纯 C 整网测速结果。
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+层 & C 周期 & 启动到返回 & 含传输 & 核心加速比 & 含传输加速比\\
+\midrule
+Conv1 & 2947664 & 20358 & 58557 & 144.79 & 50.34\\
+Conv2 & 4780480 & 13318 & 30349 & 358.95 & 157.52\\
+Pool1 & 26709 & 4363 & 40041 & 6.122 & 0.667\\
+Pool2 & 8477 & 1316 & 11914 & 6.441 & 0.712\\
+FC1 & 903560 & 61960 & 65100 & 14.58 & 13.88\\
+FC2 & 300988 & 20534 & 22255 & 14.66 & 13.52\\
+FC3 & 25540 & 1756 & 2375 & 14.54 & 10.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+两层卷积和三层全连接按含传输口径均超过 10 倍。池化按启动到返回口径超过 5 倍，含传输时均低于 1 倍，说明处理器逐项搬运的开销显著。独立 ReLU 的 1024 项五轮实板测试中，启动到返回加速 10.475 倍，含传输为 0.577 倍。该测试固定量化参数，不能直接推算整网融合激活的独立收益。完整网络使用双缓冲减少层间搬运。
+\section{开发记录与限制}
+仓库版本记录显示，2026 年 12 月 13 日完成池化、全连接和系统集成，12 月 17 日完成卷积模块，12 月 18 日完成整网集成和实板验证，12 月 20 日完成五拍池化修改及测试。实板调试中曾出现固定分类结果，经逐层对照定位并调整卷积偏置处理后，100 张测试得到上述结果。25 MHz 布线记录中建立和保持违例均为零，存在 PR1014 时钟布线警告。独立 ReLU 测速切回整网后首图复查曾超时，正式演示前需重新验证。
+浮点权重硬件扩展尚未实现。完整测试集准确率来自电脑端及外设仿真，实板覆盖前 100 张。关键波形截图、成员分工、原始实验过程以及人工复核结论待补充。
+\section{小组分工与人工智能使用记录}
+成员及实际分工：\underline{\hspace{10cm}}\\
+提示词、使用工具及引导过程：\underline{\hspace{9cm}}\\
+生成内容的人工检查方法及验收结论：\underline{\hspace{7cm}}
+\begin{thebibliography}{9}
+\bibitem{lenet} Y. LeCun, L. Bottou, Y. Bengio, P. Haffner. Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 1998.
+\bibitem{task} 蒋磊. 为 RISC-V 微控制器 SoC 设计用于 LeNet 手写检测算法的硬件加速器. 课程任务书，2026.
+\bibitem{project} 项目仓库 README、docs/acceptance.md、docs/system\_integration.md、docs/pool\_handoff.md、docs/relu\_benchmark.md 及 results 目录实验记录。
+\end{thebibliography}
+\end{document}

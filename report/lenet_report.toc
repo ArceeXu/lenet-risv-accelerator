@@ -1,0 +1,24 @@
+\contentsline {section}{\numberline {1}设计任务与总体方案}{1}{section.1}%
+\contentsline {section}{\numberline {2}网络结构与数据表示}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}LeNet 网络结构}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}卷积运算}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}量化与数据表示}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {3}系统接口与硬件设计}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}ICB 寄存器接口}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}卷积模块}{2}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}池化模块}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}全连接与激活模块}{5}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}全连接模块}{5}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}量化与激活模块}{5}{subsubsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.5}板级引脚约束}{5}{subsection.3.5}%
+\contentsline {section}{\numberline {4}软件控制与串口通信}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}图像预处理与串口发送}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}板端接收与推理调度}{6}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}结果返回与时间统计}{6}{subsection.4.3}%
+\contentsline {section}{\numberline {5}验证方案与结果}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}功能验证}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}关键波形}{7}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}实板验证}{7}{subsection.5.3}%
+\contentsline {section}{\numberline {6}性能对比与分析}{7}{section.6}%
+\contentsline {section}{\numberline {7}开发记录与限制}{8}{section.7}%
+\contentsline {section}{\numberline {8}小组分工与人工智能使用记录}{8}{section.8}%
