@@ -3,7 +3,7 @@
 \providecommand*\HyPL@Entry[1]{}
 \HyPL@Entry{0<</S/D>>}
 \HyPL@Entry{1<</S/R>>}
-\HyPL@Entry{3<</S/D>>}
+\HyPL@Entry{4<</S/D>>}
 \@writefile{toc}{\contentsline {section}{\numberline {1}设计任务与总体方案}{1}{section.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}网络结构与数据表示}{1}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}LeNet 网络结构}{1}{subsection.2.1}\protected@file@percent }
@@ -36,15 +36,83 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}结果返回与时间统计}{6}{subsection.4.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {5}验证方案与结果}{6}{section.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}功能验证}{6}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}关键波形}{7}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}实板验证}{7}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}性能对比与分析}{7}{section.6}\protected@file@percent }
+\citation{project}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}软件参考与算子测试}{7}{subsubsection.5.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}E203 整网联调}{7}{subsubsection.5.1.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces 样本 0000 的七层写回检查与算子忙碌周期}}{7}{table.5.1}\protected@file@percent }
+\newlabel{tab:verify_layers}{{5.1}{7}{样本 0000 的七层写回检查与算子忙碌周期}{table.5.1}{}}
+\newlabel{tab:verify_layers@cref}{{[table][1][5]5.1}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}关键波形与时序核对}{8}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}卷积启动、首次写回与完成}{8}{subsubsection.5.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Conv1 局部波形（$34.0$ 至 $36.5\,\mu \mathrm  {s}$）：通道选择与连续写回}}{8}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:conv_detail}{{5.1}{8}{Conv1 局部波形（$34.0$ 至 $36.5\,\mu \mathrm {s}$）：通道选择与连续写回}{figure.caption.5}{}}
+\newlabel{fig:conv_detail@cref}{{[figure][1][5]5.1}{[1][7][]8}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Conv1 整层波形：启动、忙碌区间、写回与完成时的周期计数}}{8}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:conv_cycle}{{5.2}{8}{Conv1 整层波形：启动、忙碌区间、写回与完成时的周期计数}{figure.caption.6}{}}
+\newlabel{fig:conv_cycle@cref}{{[figure][2][5]5.2}{[1][8][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}Pool1 读延迟与五拍写回验证}{9}{subsubsection.5.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Pool1 局部波形：地址 42 至 44 的窗口读取、最大值比较与写回}}{9}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:pool_detail}{{5.3}{9}{Pool1 局部波形：地址 42 至 44 的窗口读取、最大值比较与写回}{figure.caption.7}{}}
+\newlabel{fig:pool_detail@cref}{{[figure][3][5]5.3}{[1][8][]9}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces Pool1 连续三个窗口的波形读数与参考值}}{9}{table.5.2}\protected@file@percent }
+\newlabel{tab:pool_windows}{{5.2}{9}{Pool1 连续三个窗口的波形读数与参考值}{table.5.2}{}}
+\newlabel{tab:pool_windows@cref}{{[table][2][5]5.2}{[1][9][]9}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Pool1 整层波形：启动、忙碌区间、周期性写回与完成脉冲}}{9}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:pool_cycle}{{5.4}{9}{Pool1 整层波形：启动、忙碌区间、周期性写回与完成脉冲}{figure.caption.8}{}}
+\newlabel{fig:pool_cycle@cref}{{[figure][4][5]5.4}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}FC3 有符号乘加、量化与写回验证}{10}{subsubsection.5.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces FC3 局部波形：第 0 个神经元的末段乘加、三级量化与首次写回}}{10}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:fc_detail}{{5.5}{10}{FC3 局部波形：第 0 个神经元的末段乘加、三级量化与首次写回}{figure.caption.9}{}}
+\newlabel{fig:fc_detail@cref}{{[figure][5][5]5.5}{[1][10][]10}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces FC3 整层波形：十个神经元的顺序写回与完成信号}}{11}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:fc_cycle}{{5.6}{11}{FC3 整层波形：十个神经元的顺序写回与完成信号}{figure.caption.10}{}}
+\newlabel{fig:fc_cycle@cref}{{[figure][6][5]5.6}{[1][10][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.4}ICB 命令握手与层间切换}{11}{subsubsection.5.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.7}{\ignorespaces Conv1 完成与 Pool1 启动之间的 ICB 命令、响应和寄存器更新}}{11}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:icb_handshake}{{5.7}{11}{Conv1 完成与 Pool1 启动之间的 ICB 命令、响应和寄存器更新}{figure.caption.11}{}}
+\newlabel{fig:icb_handshake@cref}{{[figure][7][5]5.7}{[1][11][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.5}七层调度与双缓冲切换}{12}{subsubsection.5.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.8}{\ignorespaces 样本 0000 的七次算子启动、输入区切换与特征存储器写回}}{12}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:icb_overview}{{5.8}{12}{样本 0000 的七次算子启动、输入区切换与特征存储器写回}{figure.caption.12}{}}
+\newlabel{fig:icb_overview@cref}{{[figure][8][5]5.8}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.6}分类分数读回与符号扩展}{12}{subsubsection.5.2.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.9}{\ignorespaces E203 从区 1 顺序读取十个分类分数的请求、同步读等待与响应}}{12}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:icb_readback}{{5.9}{12}{E203 从区 1 顺序读取十个分类分数的请求、同步读等待与响应}{figure.caption.13}{}}
+\newlabel{fig:icb_readback@cref}{{[figure][9][5]5.9}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.7}E203 周期计数器与整网计时验证}{13}{subsubsection.5.2.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.10}{\ignorespaces 样本 0000 的整网计时区间与输入写入、七层调度及分数读回}}{13}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:timer_overview}{{5.10}{13}{样本 0000 的整网计时区间与输入写入、七层调度及分数读回}{figure.caption.14}{}}
+\newlabel{fig:timer_overview@cref}{{[figure][10][5]5.10}{[1][13][]13}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.11}{\ignorespaces 第二次读取 \texttt  {mcycle} 时的 CSR 地址、读使能和测试台锁存结果}}{13}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:timer_detail}{{5.11}{13}{第二次读取 \texttt {mcycle} 时的 CSR 地址、读使能和测试台锁存结果}{figure.caption.15}{}}
+\newlabel{fig:timer_detail@cref}{{[figure][11][5]5.11}{[1][13][]13}{}{}{}}
+\citation{task}
+\@writefile{lot}{\contentsline {table}{\numberline {5.3}{\ignorespaces 25~MHz 整网仿真中两次计数器读取的时间与计数值}}{14}{table.5.3}\protected@file@percent }
+\newlabel{tab:timer_check}{{5.3}{14}{25~MHz 整网仿真中两次计数器读取的时间与计数值}{table.5.3}{}}
+\newlabel{tab:timer_check@cref}{{[table][3][5]5.3}{[1][13][]14}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {A}波形复现说明}{14}{paragraph.5.2.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}分类准确率与实板验证}{14}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}全测试集与实板抽样}{14}{subsubsection.5.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.4}{\ignorespaces MNIST 分类结果及与 Python INT8 预测的一致性}}{14}{table.5.4}\protected@file@percent }
+\newlabel{tab:verify_accuracy}{{5.4}{14}{MNIST 分类结果及与 Python INT8 预测的一致性}{table.5.4}{}}
+\newlabel{tab:verify_accuracy@cref}{{[table][4][5]5.4}{[1][14][]14}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}串口异常恢复与实测时间}{14}{subsubsection.5.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}性能对比与分析}{15}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces LeNet 各算子相对于 E203 纯 C 实现的加速倍数}}{15}{table.6.1}\protected@file@percent }
+\newlabel{tab:lenet_speedup}{{6.1}{15}{LeNet 各算子相对于 E203 纯 C 实现的加速倍数}{table.6.1}{}}
+\newlabel{tab:lenet_speedup@cref}{{[table][1][6]6.1}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}开发记录与限制}{16}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}小组分工与人工智能使用记录}{16}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}小组分工}{16}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}人工智能辅助范围与引导过程}{16}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {8.2.1}池化时序修改}{16}{subsubsection.8.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {8.2.2}系统联调与独立激活测速}{17}{subsubsection.8.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {8.2.3}报告整理}{17}{subsubsection.8.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}人工检查方法与验收结论}{17}{subsection.8.3}\protected@file@percent }
 \bibcite{lenet}{1}
 \bibcite{task}{2}
 \bibcite{project}{3}
-\@writefile{toc}{\contentsline {section}{\numberline {7}开发记录与限制}{8}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}小组分工与人工智能使用记录}{8}{section.8}\protected@file@percent }
-\newlabel{LastPage}{{8}{9}{小组分工与人工智能使用记录}{page.9}{}}
-\gdef\lastpage@lastpage{9}
-\gdef\lastpage@lastpageHy{9}
-\gdef \@abspage@last{12}
+\newlabel{LastPage}{{8.3}{18}{人工检查方法与验收结论}{page.18}{}}
+\gdef\lastpage@lastpage{18}
+\gdef\lastpage@lastpageHy{18}
+\gdef \@abspage@last{22}

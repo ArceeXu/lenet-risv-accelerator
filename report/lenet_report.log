@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.8.28)  24 DEC 2026 01:41
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.8.28)  28 DEC 2026 23:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1781,15 +1781,18 @@ LaTeX Font Info:    Font shape `TU/FandolHei-Regular(0)/m/n' will be
 (Font)              scaled to size 12.045pt on input line 27.
  [1
 
-] (./lenet_report.toc)
+] (./lenet_report.toc
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [2
+
+])
 \tf@toc=\write6
 \openout6 = `lenet_report.toc'.
 
 File: figures/tongji.pdf Graphic file (type pdf)
 <use figures/tongji.pdf>
- [2
-
-]
+ [3]
 LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/m/n' will be
 (Font)              scaled to size 9.03374pt on input line 39.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
@@ -1867,16 +1870,76 @@ File: figures/tongji.pdf Graphic file (type pdf)
 File: figures/tongji.pdf Graphic file (type pdf)
 <use figures/tongji.pdf>
  [6]
+File: figures/wave_conv.png Graphic file (type bmp)
+<figures/wave_conv.png>
 File: figures/tongji.pdf Graphic file (type pdf)
 <use figures/tongji.pdf>
  [7]
-Underfull \hbox (badness 10000) in paragraph at lines 278--279
-[]\TU/FandolSong-Regular(0)/m/n/10.53937 项 目 仓 库 \TU/TeXGyreTermesX(0)/m/n/10.53937 README\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/acceptance.md\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/system_integration.md\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/pool_handoff.md\TU/FandolSong-Regular(0)/m/n/10.53937 、|
+File: figures/wave_conv_cycle.png Graphic file (type bmp)
+<figures/wave_conv_cycle.png>
+File: figures/wave_pool.png Graphic file (type bmp)
+<figures/wave_pool.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [8]
+File: figures/wave_pool_cycle.png Graphic file (type bmp)
+<figures/wave_pool_cycle.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [9]
+File: figures/wave_fc.png Graphic file (type bmp)
+<figures/wave_fc.png>
+File: figures/wave_fc_cycle.png Graphic file (type bmp)
+<figures/wave_fc_cycle.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [10]
+File: figures/wave_icb.png Graphic file (type bmp)
+<figures/wave_icb.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [11]
+File: figures/wave_icb_overview.png Graphic file (type bmp)
+<figures/wave_icb_overview.png>
+File: figures/wave_icb_readback.png Graphic file (type bmp)
+<figures/wave_icb_readback.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [12]
+File: figures/wave_timer.png Graphic file (type bmp)
+<figures/wave_timer.png>
+File: figures/wave_timer_detail.png Graphic file (type bmp)
+<figures/wave_timer_detail.png>
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [13]
+Underfull \hbox (badness 10000) in paragraph at lines 472--473
+[]\TU/FandolSong-Regular(0)/m/n/10.53937 在 仓 库 根 目 录 执 行 \TU/lmtt/m/n/10.53937 bash sim/run_conv.sh \TU/FandolSong-Regular(0)/m/n/10.53937 可 生 成 $[][][][][] [] [][][][] [] [][][]$。|  执 行 \TU/lmtt/m/n/10.53937 bash
+ []
+
+
+Underfull \hbox (badness 4291) in paragraph at lines 472--473
+\TU/lmtt/m/n/10.53937 sim/run_boot_icb.sh full \TU/FandolSong-Regular(0)/m/n/10.53937 后，|  临 时 构 建 目 录 中 的 $[][][] [] [][][][][][][] [] [][][]$ 和 $[][][] [] [][][][][][] [] [][][]$
  []
 
 File: figures/tongji.pdf Graphic file (type pdf)
 <use figures/tongji.pdf>
-[8]
+[14]
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [15]
+LaTeX Font Info:    Font shape `TU/TeXGyreTermesX(0)/b/n' will be
+(Font)              scaled to size 10.53937pt on input line 547.
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [16]
+File: figures/tongji.pdf Graphic file (type pdf)
+<use figures/tongji.pdf>
+ [17]
+Underfull \hbox (badness 10000) in paragraph at lines 575--576
+[]\TU/FandolSong-Regular(0)/m/n/10.53937 项 目 仓 库 \TU/TeXGyreTermesX(0)/m/n/10.53937 README\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/acceptance.md\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/system_integration.md\TU/FandolSong-Regular(0)/m/n/10.53937 、| \TU/TeXGyreTermesX(0)/m/n/10.53937 docs/pool_handoff.md\TU/FandolSong-Regular(0)/m/n/10.53937 、|
+ []
+
 
 Package caption Warning: Unused \captionsetup[lstlisting] on input line 249.
 See the caption package documentation for explanation.
@@ -1887,7 +1950,7 @@ See the caption package documentation for explanation.
 
 File: figures/tongji.pdf Graphic file (type pdf)
 <use figures/tongji.pdf>
-[9] 
+[18] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./lenet_report.aux)
  ***********
@@ -1895,15 +1958,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
  ***********
 Package rerunfilecheck Info: File `lenet_report.out' has not changed.
-(rerunfilecheck)             Checksum: 1EF1BC713E4C07E4E3265CA1C0881B19;3151.
+(rerunfilecheck)             Checksum: B247301B98F7FB9427AF99DC6E8EA7AD;6303.
  ) 
 Here is how much of TeX's memory you used:
- 43859 strings out of 468168
- 938333 string characters out of 5436524
- 1314336 words of memory out of 5000000
- 71824 multiletter control sequences out of 15000+600000
- 686995 words of font info for 177 fonts, out of 8000000 for 9000
+ 44179 strings out of 468168
+ 956014 string characters out of 5436524
+ 1315807 words of memory out of 5000000
+ 72130 multiletter control sequences out of 15000+600000
+ 687011 words of font info for 179 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 117i,16n,145p,3295b,879s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,16n,145p,3295b,912s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on lenet_report.xdv (12 pages, 188116 bytes).
+Output written on lenet_report.xdv (22 pages, 348644 bytes).

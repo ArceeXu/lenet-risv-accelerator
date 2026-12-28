@@ -17,8 +17,26 @@
 \contentsline {subsection}{\numberline {4.3}结果返回与时间统计}{6}{subsection.4.3}%
 \contentsline {section}{\numberline {5}验证方案与结果}{6}{section.5}%
 \contentsline {subsection}{\numberline {5.1}功能验证}{6}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}关键波形}{7}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}实板验证}{7}{subsection.5.3}%
-\contentsline {section}{\numberline {6}性能对比与分析}{7}{section.6}%
-\contentsline {section}{\numberline {7}开发记录与限制}{8}{section.7}%
-\contentsline {section}{\numberline {8}小组分工与人工智能使用记录}{8}{section.8}%
+\contentsline {subsubsection}{\numberline {5.1.1}软件参考与算子测试}{7}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}E203 整网联调}{7}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}关键波形与时序核对}{8}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}卷积启动、首次写回与完成}{8}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Pool1 读延迟与五拍写回验证}{9}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}FC3 有符号乘加、量化与写回验证}{10}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}ICB 命令握手与层间切换}{11}{subsubsection.5.2.4}%
+\contentsline {subsubsection}{\numberline {5.2.5}七层调度与双缓冲切换}{12}{subsubsection.5.2.5}%
+\contentsline {subsubsection}{\numberline {5.2.6}分类分数读回与符号扩展}{12}{subsubsection.5.2.6}%
+\contentsline {subsubsection}{\numberline {5.2.7}E203 周期计数器与整网计时验证}{13}{subsubsection.5.2.7}%
+\contentsline {paragraph}{\numberline {A}波形复现说明}{14}{paragraph.5.2.7.1}%
+\contentsline {subsection}{\numberline {5.3}分类准确率与实板验证}{14}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}全测试集与实板抽样}{14}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}串口异常恢复与实测时间}{14}{subsubsection.5.3.2}%
+\contentsline {section}{\numberline {6}性能对比与分析}{15}{section.6}%
+\contentsline {section}{\numberline {7}开发记录与限制}{16}{section.7}%
+\contentsline {section}{\numberline {8}小组分工与人工智能使用记录}{16}{section.8}%
+\contentsline {subsection}{\numberline {8.1}小组分工}{16}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}人工智能辅助范围与引导过程}{16}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}池化时序修改}{16}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}系统联调与独立激活测速}{17}{subsubsection.8.2.2}%
+\contentsline {subsubsection}{\numberline {8.2.3}报告整理}{17}{subsubsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.3}人工检查方法与验收结论}{17}{subsection.8.3}%

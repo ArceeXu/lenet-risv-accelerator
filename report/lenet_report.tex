@@ -22,7 +22,7 @@
 \clearpage
 \pagestyle{firststyle}
 \MakeAbstract{
-本设计在 Hummingbird E203 处理器片内总线上集成 LeNet 推理加速器，使用 INT8 权重和激活值完成 MNIST 手写数字识别。系统由电脑发送图像，处理器通过 ICB 总线调度卷积、池化和全连接算子，最终经串口返回预测类别、分类分数及计算周期。已有记录显示，25 MHz 实板测试中前 100 张图像正确识别 99 张，单张计算时间为 5.23756 ms，串口往返平均时间为 87.60324 ms。外设仿真覆盖完整测试集，准确率为 98.86\%。报告依据仓库源码、实验日志和课程任务书整理，待小组补充实际波形、分工及人工验收记录。
+本设计在 Hummingbird E203 处理器片内总线上集成 LeNet 推理加速器，使用 INT8 权重和激活值完成 MNIST 手写数字识别。系统由电脑发送图像，处理器通过 ICB 总线调度卷积、池化和全连接算子，最终经串口返回预测类别、分类分数及计算周期。已有记录显示，25 MHz 实板测试中前 100 张图像正确识别 99 张，单张计算时间为 5.23756 ms，串口往返平均时间为 87.60324 ms。外设仿真覆盖完整测试集，准确率为 98.86\%。在 25 MHz 整网计时仿真中，样本 0000 的处理器计数差为 130940 个周期，折合 5.23760 ms，与仿真时间差一致。
 }{RISC-V；E203；LeNet；INT8 量化；硬件加速}
 \clearpage
 \tableofcontents
@@ -233,45 +233,342 @@ a_j=b_j+\sum_{i=0}^{N-1}x_iw_{j,i},
 \subsection{结果返回与时间统计}
 推理成功后，板端通过串口返回预测类别、执行周期数和十个类别分数；推理过程中若出现错误，则返回错误信息。固件使用 \texttt{mcycle} 计数，统计范围包括将输入写入外设、七层调度、结果读回和分类，不包含串口接收图像及发送结果的时间。单层硬件忙碌周期与此统计范围不同，性能比较时应分别说明。
 \section{验证方案与结果}
+% 本节 AI 辅助记录
+% 提示词：完整查看我的项目内容，完成report报告中验证报告与结果部分的latex代码，不要编译，我自己编译就行
+% 工具与过程：Codex、PDF 技能、Git、PowerShell。核对任务书、RTL、固件和测试台，
+% 对照日志复算计时，按小组提供的两张 GTKWave 原图整理卷积说明。未重新仿真或编译。
 \subsection{功能验证}
-电脑端 C 参考实现对 10 张图像的 8 个检查点进行逐层比较，已有日志记录全部通过。算子仿真记录显示 10 张图像的 5 层计算及两组有符号边界用例通过。五拍池化版本的整网仿真对样本 0000 的七层写回逐项核对，输出类别 7。外设仿真直接驱动 ICB，不经过 E203 和串口，在 10000 张图像上与 Python INT8 预测全部一致，真实标签正确 9886 张。
-\subsection{关键波形}
-课程要求提供 IP 仿真波形。仓库当前留有日志和波形生成方法，报告提交前应补充实际截图，并由组员核验。
-\begin{enumerate}
-\item 卷积波形应展示 \texttt{start}、读地址、乘加、\texttt{wr\_en}、写地址及 \texttt{done}，核对 Conv1 的 3456 次写回和 Conv2 的 1024 次写回。
-\item 池化波形应展示四次读取、同步返回、最大值比较和第五拍写回，核对 Pool1 的 864 次及 Pool2 的 256 次写回。
-\item 全连接波形应展示读取、累加、量化及写回过程，核对 FC1、FC2、FC3 分别写回 120、84、10 项。
-\item 系统波形应展示 ICB 命令与响应、七次启动、双缓冲区切换及十个分数读回。样本 0000 的分数为 $-29,-4,-8,2,-9,-45,-96,48,-21,-9$。
-\end{enumerate}
-\noindent 波形截图及说明：\underline{\hspace{10cm}}
-\subsection{实板验证}
-2026 年 12 月 20 日五拍池化版本实板记录中，前 100 张图像有 99 张与真实标签一致，100 个预测与 Python INT8 一致，1000 个分数与 C 参考一致。第 62 张真实类别为 9，预测为 5。异常帧测试覆盖截断、错误校验及非法像素，随后正常图像返回 7。
-计算从接收与校验结束计至分类完成，共 130939 周期，按 25 MHz 计算为 5.23756 ms。包含串口往返时平均 87.60324 ms，最大 99.738 ms，100 张的串行往返约 8.76 s。单张低于 1 s，若按 100 张总耗时不超过 1 s 解释，则现有串行实测未达到。课程正文与评分表的表述不同，最终判定需按教师验收口径。
-\section{性能对比与分析}
-以下周期来自 E203 仿真，使用相同层输入及硬件周期计数器。启动到返回包括启动、等待和返回，含传输还计入输入写入和输出读取。全连接软件受存储容量限制按输出分块计时，软件周期取各块之和，硬件取各次整层测量最大值，换镜像时间不计入。此表不能作为纯 C 整网测速结果。
-\begin{center}
-\begin{tabular}{lrrrrr}
+验证分为三个层次。首先比较各层的整数输出，定位数值偏差首次出现的位置。随后由 E203 执行整网固件，检查输入、层间数据交接和分数读回。最后通过实板串口发送图像，分别统计预测与参考模型的一致率、预测与真实标签相符的准确率。两项指标分别回答硬件是否复现整数模型、模型能否正确识别数字这两个问题。
+
+\subsubsection{软件参考与算子测试}
+选取 MNIST 测试集下标 0 至 9 的图像，以 Python 导出的定点数据为参考。C 程序逐项比较两层卷积激活输出、两层池化输出、展平向量和三层全连接输出，80 个检查点全部通过。单独检查展平向量可以发现 Pool2 到 FC1 之间的元素排列错误。
+
+卷积测试分两步进行。先用 PyTorch 的 \texttt{conv2d} 对同一组整数输入、权重和偏置进行双精度计算，核对累加值，再按各通道的乘数和移位量核对量化激活值。随后，卷积测试台将 RTL 的累加结果和写回值与相同的参考文件逐点比较。两层分别覆盖 $10\times3456=34560$ 和 $10\times1024=10240$ 个输出位置，均通过检查。该结果对应 12 月 17 日的卷积回归记录\cite{project}。
+
+五拍池化版本的算子测试覆盖两层池化和三层全连接，10 张图像共 50 次分层测试均通过。测试台同时检查读地址范围、写回顺序、数量及数值。另两组有符号边界用例也通过检查，其中全负窗口可检出最大值误初始化为零的问题，最大值出现在第四项的窗口可检出末项漏比较的问题。
+
+\subsubsection{E203 整网联调}
+整网仿真使用样本 0000，输入由固件写入。测试台在 ICB 命令被接受时检查区号、地址和数据，确认区 0 的地址 0 至 783 与输入逐字节一致。启动各层后，波形检查脚本按写地址查找参考值，发现越界、重复写入或写错存储区即判为失败。表~\ref{tab:verify_layers} 列出了五拍池化版本的检查结果。
+
+\begin{table}[htbp]
+\centering
+\caption{样本 0000 的七层写回检查与算子忙碌周期}
+\label{tab:verify_layers}
+\small
+\begin{tabular}{lclrrc}
 \toprule
-层 & C 周期 & 启动到返回 & 含传输 & 核心加速比 & 含传输加速比\\
+算子 & 读区$\to$写区 & 参考向量 & 写回数 & 忙碌周期 & 逐项比对\\
 \midrule
-Conv1 & 2947664 & 20358 & 58557 & 144.79 & 50.34\\
-Conv2 & 4780480 & 13318 & 30349 & 358.95 & 157.52\\
-Pool1 & 26709 & 4363 & 40041 & 6.122 & 0.667\\
-Pool2 & 8477 & 1316 & 11914 & 6.441 & 0.712\\
-FC1 & 903560 & 61960 & 65100 & 14.58 & 13.88\\
-FC2 & 300988 & 20534 & 22255 & 14.66 & 13.52\\
-FC3 & 25540 & 1756 & 2375 & 14.54 & 10.75\\
+Conv1 & $0\to1$ & \texttt{relu1} & 3456 & 20311 & 通过\\
+Pool1 & $1\to0$ & \texttt{pool1} & 864 & 4320 & 通过\\
+Conv2 & $0\to1$ & \texttt{relu2} & 1024 & 13281 & 通过\\
+Pool2 & $1\to0$ & \texttt{pool2} & 256 & 1280 & 通过\\
+FC1   & $0\to1$ & \texttt{relu3} & 120 & 61920 & 通过\\
+FC2   & $1\to0$ & \texttt{relu4} & 84 & 20496 & 通过\\
+FC3   & $0\to1$ & \texttt{fc3} & 10 & 1720 & 通过\\
+\midrule
+合计 & & & 5814 & 123328 & \\
 \bottomrule
 \end{tabular}
-\end{center}
-两层卷积和三层全连接按含传输口径均超过 10 倍。池化按启动到返回口径超过 5 倍，含传输时均低于 1 倍，说明处理器逐项搬运的开销显著。独立 ReLU 的 1024 项五轮实板测试中，启动到返回加速 10.475 倍，含传输为 0.577 倍。该测试固定量化参数，不能直接推算整网融合激活的独立收益。完整网络使用双缓冲减少层间搬运。
+\end{table}
+
+七层共写回 5814 个字节。Pool2 的 256 个输出按原地址顺序供 FC1 读取，因此展平在软件中有独立检查点，在硬件中无需额外写回。最后，测试台在响应握手时检查区 1 的十个读回值是否正确符号扩展至 32 位，并核对命令数和响应数。按类别 0 至 9 排列，样本 0000 的分数为
+\[
+(-29,\,-4,\,-8,\,2,\,-9,\,-45,\,-96,\,48,\,-21,\,-9).
+\]
+最大值 48 对应类别 7。固件通过串口输出 \texttt{FULL=7}，测试台核对后打印 \texttt{PASS: FULL=7}。若误将分数当作无符号字节，类别 1 的 $-4$ 会被解释为 252，分类结果也会随之改变。
+
+\subsection{关键波形与时序核对}
+\subsubsection{卷积启动、首次写回与完成}
+图~\ref{fig:conv_detail} 展示了样本 0000 在 Conv1 中的前两组写回。状态机从读取与乘加阶段（状态 3）转入结果发送阶段（状态 5），随后等待量化流水线排空（状态 6）。每个空间位置对应六个输出通道，\texttt{wr\_en} 连续有效六拍，写完一组后，空间位置 \texttt{pos} 加一。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_conv.png}
+    \caption{Conv1 局部波形（$34.0$ 至 $36.5\,\mu\mathrm{s}$）：通道选择与连续写回}
+    \label{fig:conv_detail}
+\end{figure}
+
+读图时以时钟上升沿的写使能为准。图中第一个位置的通道 0 累加结果为 5083，量化后写入地址 0 的值为 3。写使能拉高前，数据线上已出现数值 3，此时存储器尚未写入。由于输出按通道分区存放，同一位置相邻通道的写地址相差 $24\times24=576$，下一组写回从地址 1 开始。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_conv_cycle.png}
+    \caption{Conv1 整层波形：启动、忙碌区间、写回与完成时的周期计数}
+    \label{fig:conv_cycle}
+\end{figure}
+
+图~\ref{fig:conv_cycle} 中，\texttt{start} 触发计算后，\texttt{busy} 在整层运算期间保持高电平，紫色的写使能脉冲依次覆盖各输出位置。完成后，\texttt{cycle\_count} 保留在 20311。独立测试台的时钟周期为 20~ns。根据 VCD 检查日志，启动、首次写回和完成的采样时刻分别为 31550、35170 和 437790~ns。首次写回距启动 $(35170-31550)/20=181$ 拍。扣除启动所在的一拍，忙碌周期为
+\[
+N_{\mathrm{busy}}=\frac{437790-31550}{20}-1=20311.
+\]
+同理，Conv2 的忙碌周期为 13281。两者与表~\ref{tab:verify_layers} 一致。整网仿真时钟周期为 40~ns，比较两种测试环境时应使用周期数。上述精确采样时刻取自 \path{docs/conv_evidence/wave.log} 的前两条记录，该文件后续整网记录采用旧版池化。
+
+\subsubsection{Pool1 读延迟与五拍写回验证}
+% 指令摘要：将两张池化截图及验收结果写入报告，不编译。
+% Codex 对照样本 0000 的 relu1.mem、pool1.mem 和五拍仿真日志核对数值及时间。
+图~\ref{fig:pool_detail} 展示了 Pool1 连续三个窗口的计算过程。以输出地址 42 为例，\texttt{rd\_en} 连续四拍有效，依次请求地址 156、157、180 和 181。同步 RAM 延迟一拍返回数据，因此第一项 43 在请求地址 157 时出现在 \texttt{rd\_data} 上，最后一项 56 则在读使能撤销后到达。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_pool.png}
+    \caption{Pool1 局部波形：地址 42 至 44 的窗口读取、最大值比较与写回}
+    \label{fig:pool_detail}
+\end{figure}
+
+第五拍，寄存器 \texttt{maximum} 保存前三项的最大值 55，组合逻辑将其与第四项 56 比较，在同一拍将 56 写入地址 42。地址 44 的窗口则在第三项取得最大值 59，第四项 58 到达后仍写回 59。两种情况分别验证了末项更新和保留原最大值的逻辑。表~\ref{tab:pool_windows} 按 \texttt{wr\_en} 有效时的时钟上升沿记录写回值，三个结果均与样本 0000 的 \texttt{pool1.mem} 一致。
+
+\begin{table}[htbp]
+\centering
+\caption{Pool1 连续三个窗口的波形读数与参考值}
+\label{tab:pool_windows}
+\small
+\begin{tabular}{crrrr}
+\toprule
+写地址 & 四次读取值 & 写回采样时刻（ns） & 写回值 & 参考值\\
+\midrule
+42 & 43，45，55，56 & 3048700 & 56 & 56\\
+43 & 43，37，52，54 & 3048900 & 54 & 54\\
+44 & 40，36，59，58 & 3049100 & 59 & 59\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+相邻两次写回均间隔 200~ns。系统工作在 25~MHz，每拍 40~ns，因此每个窗口占用 $200/40=5$ 拍。第四项的比较与写回在同一拍完成，无需另加一拍保存比较结果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_pool_cycle.png}
+    \caption{Pool1 整层波形：启动、忙碌区间、周期性写回与完成脉冲}
+    \label{fig:pool_cycle}
+\end{figure}
+
+图~\ref{fig:pool_cycle} 中，\texttt{pool2} 为低，\texttt{busy} 在各窗口之间保持有效，写回脉冲贯穿整个计算区间。五拍版仿真日志 \path{results/pool_5cycle_20261220.txt} 记录了 864 次写回。根据启动和完成的采样时刻，扣除启动所在的一拍，得到
+\[
+N_{\mathrm{Pool1}}=\frac{3212940-3040100}{40}-1=4320=864\times5.
+\]
+对应的忙碌时间为 $4320\times40\,\mathrm{ns}=172.8\,\mu\mathrm{s}$。同一日志中 Pool2 写回 256 次，忙碌周期为 $256\times5=1280$，与表~\ref{tab:verify_layers} 一致。
+
+\subsubsection{FC3 有符号乘加、量化与写回验证}
+% 指令摘要：将两张全连接截图和验收结果写入报告，不编译。
+% Codex 对照小组提供的 GTKWave 截图、整数参考向量和仿真日志复算。
+图~\ref{fig:fc_detail} 展示了样本 0000 的第 0 个神经元完成乘加并切换至第 1 个神经元的过程。状态机交替进入读取状态（1）和乘加状态（2）。由于存储器有一拍读延迟，核对乘积时应以乘加状态下的特征和权重为准。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_fc.png}
+    \caption{FC3 局部波形：第 0 个神经元的末段乘加、三级量化与首次写回}
+    \label{fig:fc_detail}
+\end{figure}
+
+特征地址 75 至 78 对应的四次乘积依次为 $51\times84=4284$、$8\times93=744$、$48\times(-61)=-2928$ 和 $32\times(-42)=-1344$。将这些乘积加到地址 74 处理完毕时的累加值上，得到
+\[
+-24276+4284+744-2928-1344=-23520.
+\]
+地址 79 至 83 的输入特征均为零，累加值保持为 $-23520$，与 \texttt{fc3\_acc.mem} 首项 \texttt{FFFFA420} 的有符号值一致。
+
+最后一次乘加结束后，状态机依次进入量化输入状态（3）和等待写回状态（4）。图中 \texttt{in\_valid}、\texttt{v1}、\texttt{v2} 和 \texttt{wr\_en} 依次相隔一拍有效。FC3 关闭 ReLU，量化后保留负号。在 $7106500$~ns 的上升沿，地址 0 写入 $-29$，与参考值 \texttt{E3} 一致。随后神经元编号变为 1，特征地址回到 0，权重从地址 84 开始读取。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_fc_cycle.png}
+    \caption{FC3 整层波形：十个神经元的顺序写回与完成信号}
+    \label{fig:fc_cycle}
+\end{figure}
+
+图~\ref{fig:fc_cycle} 中，\texttt{layer} 为 2，\texttt{relu} 为低，写地址依次为 0 至 9。最后一个分数写回后，\texttt{busy} 拉低，\texttt{done} 有效。两次写回之间的 \texttt{wr\_data} 变化不计作输出。整网波形检查脚本在写使能有效的上升沿逐项比较，日志记录十次写回均与 \texttt{fc3.mem} 一致。最高分为 48，对应类别 7。
+
+每个神经元读取 84 项，每项读取和乘加共用两拍，量化输入至写回另占四拍。因此相邻两次写回间隔为 $(84\times2+4)\times40\,\mathrm{ns}=6.88\,\mu\mathrm{s}$。按仿真日志中的启动和完成采样时刻复算，
+\[
+N_{\mathrm{FC3}}=\frac{7168460-7099620}{40}-1=1720=10\times172.
+\]
+整层忙碌时间为 $68.8\,\mu\mathrm{s}$。外设的 \texttt{CYCLES} 记录该层忙碌周期，固件用 \texttt{mcycle} 测得的整网时间还包括处理器调度和数据搬运。
+
+\subsubsection{ICB 命令握手与层间切换}
+% 指令摘要：将三张 ICB 截图和验收结果写入报告，不编译。
+图~\ref{fig:icb_handshake} 展示了 E203 从 Conv1 切换至 Pool1 的总线事务。在时钟上升沿，\texttt{cmd\_valid} 与 \texttt{cmd\_ready} 同时为高时，外设接受命令，\texttt{accept} 有效。外设在返回响应期间拉低 \texttt{cmd\_ready}，待 \texttt{rsp\_valid} 与 \texttt{rsp\_ready} 完成握手后再接收下一条命令。图中 \texttt{rsp\_err} 始终为低。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_icb.png}
+    \caption{Conv1 完成与 Pool1 启动之间的 ICB 命令、响应和寄存器更新}
+    \label{fig:icb_handshake}
+\end{figure}
+
+结合固件的寄存器访问顺序，状态读数从 \texttt{0x00000001} 变为 \texttt{0x00000002}，表明 Conv1 的完成脉冲已由 \texttt{done\_latched} 锁存。随后读回的周期数为 \texttt{0x00004F57}，即 20311，与图~\ref{fig:conv_cycle} 中的计数一致。处理器将 \texttt{bank} 从 0 切换至 1，将 \texttt{op} 从 5 改为 0，再发出启动脉冲。Pool1 由此直接读取 Conv1 已写入区 1 的结果。
+
+\subsubsection{七层调度与双缓冲切换}
+图~\ref{fig:icb_overview} 中，按七个 \texttt{start} 有效沿采样，操作码依次为 $5,0,6,1,2,3,4$，对应表~\ref{tab:verify_layers} 中从 Conv1 到 FC3 的七层运算。输入区依次为 $0,1,0,1,0,1,0$，各层完成后才启动下一层，期间 \texttt{error\_latched} 保持为低。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_icb_overview.png}
+    \caption{样本 0000 的七次算子启动、输入区切换与特征存储器写回}
+    \label{fig:icb_overview}
+\end{figure}
+
+核对双缓冲时，只在算子写使能有效的上升沿比较 \texttt{ram\_wr\_bank} 与 \texttt{bank}。波形检查脚本逐次核对写入区、地址及数据，七层检查均通过。FC3 从区 0 读取特征，将十个分数写入区 1，随后处理器将访问区切换至区 1。
+
+\subsubsection{分类分数读回与符号扩展}
+图~\ref{fig:icb_readback} 中，处理器连续发出十次有效的 \texttt{host\_read} 请求。每次请求被接受后，\texttt{data\_addr} 自动加一，因此最后显示的地址 10 表示地址 9 已经读完。同步 RAM 读取期间 \texttt{read\_pending} 有效，外设取得数据后将 8 位有符号分数扩展至 32 位，再通过响应通道返回。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_icb_readback.png}
+    \caption{E203 从区 1 顺序读取十个分类分数的请求、同步读等待与响应}
+    \label{fig:icb_readback}
+\end{figure}
+
+图中可辨认的 $-4$、$-8$ 和 $48$ 等分数在 \texttt{rd\_data} 和 \texttt{rsp\_rdata} 上保持一致。对于图中因缩放而省略的数值，测试台在响应握手时将完整的 32 位返回值与 \texttt{fc3.mem} 的符号扩展结果逐项比较。整网仿真日志记录了 12053 条命令和 12053 条响应，784 个输入字节及十个返回分数均通过检查，分类结果为 7。
+
+\subsubsection{E203 周期计数器与整网计时验证}
+% 指令摘要：依据两张 GTKWave 截图和终端计时结果补写 mcycle 验收，不编译。
+% 由小组在 Ubuntu 临时工程中运行，Codex 复算周期差和时间差。
+本次验证使用内嵌样本 0000 的临时计时固件。E203 在调用 \texttt{classify} 前后各执行一次 \texttt{csrr} 指令，读取机器模式周期计数器 \texttt{mcycle} 的低 32 位。测试台以两次有效读取的时钟上升沿为界，分别记录计数值和仿真时刻，用仿真时间差独立核对计数结果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_timer.png}
+    \caption{样本 0000 的整网计时区间与输入写入、七层调度及分数读回}
+    \label{fig:timer_overview}
+\end{figure}
+
+图~\ref{fig:timer_overview} 中，第一次读取发生在 \texttt{host\_write} 写入图像之前。随后七层算子依次启动，FC3 完成后，处理器通过 \texttt{host\_read} 读回十个分数，完成分类后再次读取计数器。测试台用 \texttt{timer\_running} 标出这段区间，其中包含处理器搬运数据、调度算子和比较分数的时间，不含串口收发。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/wave_timer_detail.png}
+    \caption{第二次读取 \texttt{mcycle} 时的 CSR 地址、读使能和测试台锁存结果}
+    \label{fig:timer_detail}
+\end{figure}
+
+图~\ref{fig:timer_detail} 中，\texttt{timer\_csr\_idx} 为 \texttt{0xB00}，\texttt{timer\_read} 有效。采样后，读取次数由 1 变为 2，\texttt{timer\_running} 拉低。图中的 \texttt{timer\_begin}、\texttt{timer\_end} 和 \texttt{timer\_elapsed} 是测试台保存的起始值、结束值和差值。表~\ref{tab:timer_check} 汇总了本次终端记录。
+
+\begin{table}[htbp]
+\centering
+\caption{25~MHz 整网仿真中两次计数器读取的时间与计数值}
+\label{tab:timer_check}
+\begin{tabular}{lrr}
+\toprule
+采样点 & 仿真时刻（ns） & \texttt{mcycle} 读数（周期）\\
+\midrule
+推理开始前 & 1941660 & 40142\\
+分类完成后 & 7179260 & 171082\\
+\midrule
+差值 & 5237600 & 130940\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在 25~MHz 下，每个时钟周期为 40~ns。由两次读数之差计算推理时间，得到
+\[
+(171082-40142)\times40\,\mathrm{ns}
+=5237600\,\mathrm{ns}=5.23760\,\mathrm{ms}.
+\]
+仿真时间差为 $(7179260-1941660)\,\mathrm{ns}=5237600\,\mathrm{ns}$，与计数器换算结果完全一致，本次计时一致性检查通过。实板串口固件在同一样本上记录了 130939 个周期，即 5.23756~ms。两次测量相差 1 个周期（40~ns），分别保留仿真和实板结果。
+
+\paragraph{波形复现说明}
+
+在仓库根目录执行 \texttt{bash sim/run\_conv.sh} 可生成 \path{build/conv.vcd}。执行 \texttt{bash sim/run\_boot\_icb.sh full} 后，临时构建目录中的 \path{sim/waveout.vcd} 和 \path{sim/layers.log} 分别保存整网波形和逐层核对结果。本次计时波形另需在临时工程的 \texttt{full} 固件中于 \texttt{classify} 前后调用 \texttt{ticks()}，并在测试台中导出 CSR 读取及计时观测信号。默认脚本未包含这些临时改动。
+
+\subsection{分类准确率与实板验证}
+\subsubsection{全测试集与实板抽样}
+表~\ref{tab:verify_accuracy} 分别统计完整测试集和实板抽样结果。外设仿真由测试程序直接驱动 ICB，绕过 E203 和串口。该测试逐张核对预测类别，实板测试另将每张图像的十个分数与 C 参考值逐项比较。
+
+\begin{table}[htbp]
+\centering
+\caption{MNIST 分类结果及与 Python INT8 预测的一致性}
+\label{tab:verify_accuracy}
+\small
+\begin{tabular}{lrrr}
+\toprule
+测试环境 & 标签正确数／样本数 & 准确率 & 与整数预测一致数\\
+\midrule
+PyTorch FP32 & $9891/10000$ & 98.91\% & 未统计\\
+电脑端 C INT8 & $9886/10000$ & 98.86\% & 10000\\
+ICB 外设仿真 & $9886/10000$ & 98.86\% & 10000\\
+25~MHz 实板 & $99/100$ & 99.00\% & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+全测试集上，整数模型比浮点模型少识别正确 5 张，准确率下降 0.05 个百分点，仍高于课程要求的 95\%\cite{task}。2026 年 12 月 20 日，五拍池化版本在实板上按顺序测试前 100 张图像，1000 个分类分数全部与 C 一致。唯一误判是下标 62（第 63 张）的数字 9。该样本类别 5 的分数为 17，类别 8 和 9 均为 14。Python INT8、C 和实板均选出类别 5，因此这次误判可以在整数参考模型上复现。
+
+\subsubsection{串口异常恢复与实测时间}
+实板依次接收截断帧、校验错误帧和含非法像素的帧，分别返回 \texttt{ERR TIMEOUT}、\texttt{ERR CRC} 和 \texttt{ERR PIXEL}。随后发送正常的样本 0000，板端返回类别 7，十个分数与整网仿真一致，说明连续异常后仍可接收并处理下一帧。
+
+本次测试采用版本 \texttt{7b705a2} 的整网串口设计。25~MHz 布线后建立时间和保持时间裕量分别为 0.684~ns 和 0.210~ns，违例端点数均为零，仍有 PR1014 时钟布线警告。固件在图像接收并通过校验后读取 \texttt{mcycle}，在读回分数并确定类别后再次读取。100 张图像的计数差均为 130939，单张计算时间为
+\[
+t_{\mathrm{compute}}=\frac{130939}{25\times10^6}\,\mathrm{s}
+=5.23756\,\mathrm{ms}.
+\]
+主机从发送图像到收到回复的单张往返时间最短为 85.633~ms，平均为 87.60324~ms，最长为 99.738~ms。按任务书正文的单张限时，100 张均在 1~s 内完成。按评分表中 100 张合计的口径，逐张往返时间之和为 8.760324~s，超过 1~s。以上数据取自 \path{results/relu_pool_20261220/} 中的 \path{uart_100.log}、\path{check.log}、\path{probe_pass.log} 和 \path{uart_timing.log}。
+\section{性能对比与分析}
+% 提示词摘要：将加速器加速倍数表放入报告，不编译或运行。
+% Codex 根据 layers.csv 和 relu_board.log 的周期数复算两种加速比。
+表~\ref{tab:lenet_speedup} 以 E203 执行同一算子的 C 程序所需周期为基准，使用 \texttt{mcycle} 计时。加速比等于 C 程序周期数除以对应的硬件执行周期数。“启动到返回”包括启动、等待和返回，“含传输”还包括处理器向外设写入输入和读回输出，两者均不计串口收发。
+
+\begin{table}[htbp]
+\centering
+\caption{LeNet 各算子相对于 E203 纯 C 实现的加速倍数}
+\label{tab:lenet_speedup}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+算子 & C 程序 & \multicolumn{2}{c}{硬件执行周期数} & \multicolumn{2}{c}{加速比（倍）}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+ & 周期数 & 启动到返回 & 含传输 & 启动到返回 & 含传输\\
+\midrule
+\multicolumn{6}{@{}l}{E203 仿真（MNIST 样本 0000）}\\
+Conv1 & 2947664 & 20358 & 58557 & 144.791 & 50.338\\
+Conv2 & 4780480 & 13318 & 30349 & 358.949 & 157.517\\
+Pool1 & 26709 & 4363 & 40041 & 6.122 & 0.667\\
+Pool2 & 8477 & 1316 & 11914 & 6.441 & 0.712\\
+FC1 & 903560 & 61960 & 65100 & 14.583 & 13.880\\
+FC2 & 300988 & 20534 & 22255 & 14.658 & 13.525\\
+FC3 & 25540 & 1756 & 2375 & 14.544 & 10.754\\
+\midrule
+\multicolumn{6}{@{}l}{25~MHz 实板独立测试（每轮 1024 项，共 5 轮）}\\
+ReLU & 11271 & 1076 & 19542 & 10.475 & 0.577\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+受存储容量限制，全连接层的 C 程序按输出分块计时，软件周期取各块之和，硬件周期取各次整层测量的最大值，换镜像时间不计入。独立 ReLU 测试固定量化参数，五轮周期数相同。正式网络在量化过程中完成激活，因此不能将独立 ReLU 周期与七层周期相加来估算整网加速比。
+
+计入传输后，两层卷积和三层全连接均超过 10 倍，其中 Conv2 的加速比最高，达到 157.517 倍。两层池化和独立 ReLU 从启动到返回均超过 5 倍，计入传输后均低于 1 倍。以 Pool1 为例，输入写入和输出读回共占 $40041-4363=35678$ 个周期，已超过 C 程序完成整层池化所需的 26709 个周期。整网通过双缓冲直接复用前一层的输出，减少了这部分搬运开销。
 \section{开发记录与限制}
-仓库版本记录显示，2026 年 12 月 13 日完成池化、全连接和系统集成，12 月 17 日完成卷积模块，12 月 18 日完成整网集成和实板验证，12 月 20 日完成五拍池化修改及测试。实板调试中曾出现固定分类结果，经逐层对照定位并调整卷积偏置处理后，100 张测试得到上述结果。25 MHz 布线记录中建立和保持违例均为零，存在 PR1014 时钟布线警告。独立 ReLU 测速切回整网后首图复查曾超时，正式演示前需重新验证。
-浮点权重硬件扩展尚未实现。完整测试集准确率来自电脑端及外设仿真，实板覆盖前 100 张。关键波形截图、成员分工、原始实验过程以及人工复核结论待补充。
+仓库版本记录显示，2026 年 12 月 13 日完成池化、全连接和系统集成，12 月 17 日完成卷积模块，12 月 18 日完成整网集成和实板验证，12 月 20 日完成五拍池化修改及测试。实板调试中曾出现固定分类结果，经逐层对照定位并调整卷积偏置处理后，100 张测试得到上述结果。25 MHz 布线记录中建立和保持违例均为零，存在 PR1014 时钟布线警告。独立 ReLU 测速切回整网后首图复查曾超时。报告中的实板准确率和用时取自完成全部 100 张图像测试的批次。
+浮点权重硬件扩展尚未实现。完整测试集准确率来自电脑端及外设仿真，实板覆盖前 100 张。
 \section{小组分工与人工智能使用记录}
-成员及实际分工：\underline{\hspace{10cm}}\\
-提示词、使用工具及引导过程：\underline{\hspace{9cm}}\\
-生成内容的人工检查方法及验收结论：\underline{\hspace{7cm}}
+\subsection{小组分工}
+\begin{description}
+    \item[徐韵曦（2453779）] 负责模型训练、量化及软件参考实现，编写 MNIST 数据处理、参数导出、C 整数推理和逐层比对程序。设计池化、全连接、量化激活、权重 ROM 和特征 RAM，编写算子测试台，将池化窗口处理由八拍优化为五拍。负责算子仿真和 E203 整网联合仿真，在 Ubuntu 中使用 Icarus Verilog 和 GTKWave 检查卷积、池化、全连接、ICB 总线及 \texttt{mcycle} 计时波形，核对逐层输出与周期数，整理实验结果并撰写课程报告。
+    \item[王悦意（2453206）] 负责 E203 系统集成、ICB 寄存器接口、整网固件和串口通信，搭建启动、连续层和整网仿真环境。完成七层调度、分层测速、25~MHz 高云工程集成及实板联调，将卷积偏置调整至乘积累加完成后加入，整理独立 ReLU 测速和五拍池化版实板验收记录。
+    \item[李芊凝（2454184）] 负责 Conv1 和 Conv2 的卷积模块，完成多输出通道并行乘加、权重缓存、量化写回及卷积操作与调度接口的连接。编写卷积测试台、PyTorch 参考核对程序及波形检查脚本，整理逐点比对、波形采样和分层测速记录。
+\end{description}
+
+\subsection{人工智能辅助范围与引导过程}
+\subsubsection{池化时序修改}
+池化交接记录保留了两次指令摘要，分别为“将池化方案按项目交接规范修改检查，不编译、不运行，提供验证命令”和“根据回传数据更新交接文件”。第一轮使用 Codex 阅读 RTL 并检查 Git 差异，在保留端口和一拍同步读延迟的条件下，用文本补丁调整读取与比较顺序，补充定向测试。模块负责人随后在 Ubuntu 上运行测试并提供终端输出。第二轮依据回传日志核对首次写回时刻、忙碌周期和输出数量，再更新交接说明。
+
+\subsubsection{系统联调与独立激活测速}
+固件说明记载了生成式人工智能对接口连接、固件、仿真辅助程序和文档的参与。独立测速阶段的指令包括“完成relu的性能测试工作，并把新的池化、relu上板验证”和“继续 ReLU 独立实板测速”。根据独立测试的范围，Codex 沿用现有计时接口，辅助编写诊断电路、测试固件、波形检查及串口采集脚本，保留整网中的融合激活路径。随后根据“项目收尾”指令，将五次请求纳入仿真脚本，区分上电自测和主机请求。该阶段使用 Bash、Icarus Verilog、Verilator、RISC-V GCC、高云工具和 Python。
+
+\subsubsection{报告整理}
+Codex 使用 PDF 技能读取课程任务书，通过 Git 和 PowerShell 查阅提交差异、源码及实验日志，整理验证表格、波形说明和成员分工。卷积、池化、全连接验证部分均根据提供的 Gtkwave 截图，对照波形检查日志说明，对照参考文件核对首次写回值。根据提供的三张 ICB 波形，结合固件访问顺序、测试台断言及整网日志核对层间切换和分数读回。计时验证中，Codex 协助拟定临时固件和测试台的观测代码，小组在 Ubuntu 中运行仿真并提供两张截图及终端记录并复算计数差与仿真时间差。
+
+\subsection{人工检查方法与验收结论}
+% 徐韵曦确认小组已完成验收，补充本人承担的仿真工作，省略各成员的代表提交。
+小组结合整数参考数据、仿真日志、五类 GTKWave 波形和实板记录，完成了功能、时序和计时结果的人工复核。
+
+\begin{enumerate}
+    \item \textbf{池化、全连接和存储。} 算子测试及两组有符号边界用例均通过，单层测试的 1334 个输出与软件参考值一致。对照波形核查 Pool1 的三个连续窗口，写回值依次为 56、54、59，相邻写回间隔均为五拍。FC3 第一个神经元的累加值为 $-23520$，量化后写回 $-29$。切换神经元时，特征地址回到 0，权重地址从 84 继续读取。
+    \item \textbf{卷积。} 对照卷积核索引、通道编号和写回地址检查乘加与偏置处理。Conv1 首个位置的通道 0 加入偏置后得到 5083，量化后写回 3。Conv1 和 Conv2 分别写回 3456 项和 1024 项，逐点比对通过，忙碌周期与波形采样时刻的复算结果一致。
+    \item \textbf{系统与测速。} 整网仿真中 12053 条命令与响应一一对应，七层调度顺序、双缓冲切换和十个分类分数均与预期一致。两次读取 \texttt{mcycle} 相差 130940 个周期，按 25~MHz 换算为 5.23760~ms，与仿真时间差一致。独立 ReLU 实板五轮测试均返回 \texttt{BENCH\_OK}。小组分别按启动到返回和含传输两种范围复核加速比，确认池化和独立 ReLU 在计入传输后均未达到 5 倍目标。
+    \item \textbf{辅助生成内容的采纳。} 小组核对了辅助修改的池化逻辑、测试用例、计时方法和报告数据，采纳了通过验证的五拍池化实现及配套测试。独立 ReLU 测速电路和计时观测代码仅用于实验，正式整网保留融合激活和串口推理固件。报告分别列出仿真与实板结果，并保留测试范围及性能限制。
+\end{enumerate}
 \begin{thebibliography}{9}
 \bibitem{lenet} Y. LeCun, L. Bottou, Y. Bengio, P. Haffner. Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 1998.
 \bibitem{task} 蒋磊. 为 RISC-V 微控制器 SoC 设计用于 LeNet 手写检测算法的硬件加速器. 课程任务书，2026.

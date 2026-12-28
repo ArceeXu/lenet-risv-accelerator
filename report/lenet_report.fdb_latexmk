@@ -1,11 +1,11 @@
 # Fdb version 4
-["xdvipdfmx"] 1798047664.71861 "lenet_report.xdv" "lenet_report.pdf" "lenet_report" 1798047666.28104 0
-  "lenet_report.xdv" 1798047664 188116 69dcf005002761b05b69a74ffe5e7932 "xelatex"
+["xdvipdfmx"] 1798472352.91707 "lenet_report.xdv" "lenet_report.pdf" "lenet_report" 1798472359.11124 0
+  "lenet_report.xdv" 1798472352 348644 79dbcc9abe1129a7343e8ffb590e7cb4 "xelatex"
   (generated)
   "lenet_report.pdf"
   (rewritten before read)
-["xelatex"] 1798047659.34747 "d:/lenet-risv-accelerator/report/lenet_report.tex" "lenet_report.xdv" "lenet_report" 1798047666.24299 0
-  "d:/lenet-risv-accelerator/report/lenet_report.tex" 1798047612 21574 71079d26f1f6de7ff689eeed42c420cb ""
+["xelatex"] 1798472347.02455 "d:/lenet-risv-accelerator/report/lenet_report.tex" "lenet_report.xdv" "lenet_report" 1798472359.06799 0
+  "d:/lenet-risv-accelerator/report/lenet_report.tex" 1798472320 46085 acc0838499b1176a5ca6c6ad5b7d716f ""
   "e:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1787898456 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "e:/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1787901692 1528 7e12f4c0fcf5a072cebdcfbfc610f54c ""
   "e:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/euler/eurm10.tfm" 1787897165 1228 9be37fdf0dc0e1f4df4af3594876d628 ""
@@ -266,10 +266,21 @@
   "e:/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1787902070 5948814 21adc4691b0cd353eb850ce6f0c847d4 ""
   "e:/texlive/2026/texmf.cnf" 1787901727 713 e69b156964470283e0530f5060668171 ""
   "figures/tongji.pdf" 1795441199 5437 be7105d4e505d66aab66399d018bb4a7 ""
-  "lenet_report.aux" 1798047664 4722 4b56ee2765f8af53cb6cef0cfb1cfef8 "xelatex"
-  "lenet_report.out" 1798047664 3151 1ef1bc713e4c07e4e3265ca1c0881b19 "xelatex"
-  "lenet_report.tex" 1798047612 21574 71079d26f1f6de7ff689eeed42c420cb ""
-  "lenet_report.toc" 1798047664 2026 5d2136a4e2d8867e9bbdb10e864efe7a "xelatex"
+  "figures/wave_conv.png" 1798450896 110732 795a92d25b38b27b4d5df5dbd2ebfa32 ""
+  "figures/wave_conv_cycle.png" 1798451181 57499 533f00a0f37568cb8392c330e8ab2efb ""
+  "figures/wave_fc.png" 1798467607 140219 8299d2254e7bd7a6b4ae3eb782b05eda ""
+  "figures/wave_fc_cycle.png" 1798467741 85020 2920614e434714b05c504d9d720b8974 ""
+  "figures/wave_icb.png" 1798468459 110553 88bba02b772af210cc29ee3d637751e5 ""
+  "figures/wave_icb_overview.png" 1798468598 78021 28f9325259f35f8bf5b19342713992ee ""
+  "figures/wave_icb_readback.png" 1798468783 97944 32c5f3a8e5b0a471c857d4d1cdc809fe ""
+  "figures/wave_pool.png" 1798462372 127232 61ac93577a65c62743dd0ae43e43630f ""
+  "figures/wave_pool_cycle.png" 1798462556 62257 97eee8ad1d646c3b57a4b53df20dd945 ""
+  "figures/wave_timer.png" 1798470618 87853 9247fe03ec723444d3ab15a0947264d2 ""
+  "figures/wave_timer_detail.png" 1798470863 102444 7a6b3ce10519f3c83a9e79ac49f408d5 ""
+  "lenet_report.aux" 1798472352 13679 0b86248069c81817939b4db2993f8f89 "xelatex"
+  "lenet_report.out" 1798472352 6303 b247301b98f7fb9427af99dc6e8ea7ad "xelatex"
+  "lenet_report.tex" 1798472320 46085 acc0838499b1176a5ca6c6ad5b7d716f ""
+  "lenet_report.toc" 1798472352 3924 8d3cb0e7c48ec37225557e14dfd971a6 "xelatex"
   "tongjithesis.cfg" 1795441199 685 0d061e9ae0bc5f5adf4dcddf2c2b54ea ""
   "tongjithesis.cls" 1795441199 25620 5e1dc32f4a1673760032debf5b36907c ""
   (generated)
